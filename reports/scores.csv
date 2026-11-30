@@ -1,0 +1,487 @@
+target,h,model,label,period,n,start,r2_os,cw_t,cw_p,family
+spread,1,momentum,Spread momentum (3-month change),full,370,1996-01,-0.021494,-0.37756,0.64712,macro
+spread,1,momentum,Spread momentum (3-month change),pre_holdout,264,1996-01,-0.013415,0.18317,0.42733,macro
+spread,1,momentum,Spread momentum (3-month change),holdout,106,2018-01,-0.04163,-1.1225,0.86918,macro
+spread,1,carry,Spread level (carry),full,370,1996-01,-0.011101,0.21404,0.41526,macro
+spread,1,carry,Spread level (carry),pre_holdout,264,1996-01,-0.026522,-0.39143,0.65226,macro
+spread,1,carry,Spread level (carry),holdout,106,2018-01,0.027334,1.7408,0.040857,macro
+spread,1,ebp,Fed excess bond premium,full,370,1996-01,-0.0088598,-0.32548,0.62759,macro
+spread,1,ebp,Fed excess bond premium,pre_holdout,264,1996-01,-0.017074,-0.80526,0.78967,macro
+spread,1,ebp,Fed excess bond premium,holdout,106,2018-01,0.011615,1.5273,0.063348,macro
+spread,1,sloos,Bank lending standards,full,370,1996-01,-0.013253,-0.58126,0.71947,macro
+spread,1,sloos,Bank lending standards,pre_holdout,264,1996-01,-0.018493,-0.58681,0.72134,macro
+spread,1,sloos,Bank lending standards,holdout,106,2018-01,-0.00019107,0.088257,0.46484,macro
+spread,1,vix,VIX,full,370,1996-01,-0.026776,-0.22761,0.59003,macro
+spread,1,vix,VIX,pre_holdout,264,1996-01,-0.02635,0.016769,0.49331,macro
+spread,1,vix,VIX,holdout,106,2018-01,-0.027837,-0.92812,0.82333,macro
+spread,1,trend,HY fund 10-month trend,full,370,1996-01,-0.0049729,0.7177,0.23647,macro
+spread,1,trend,HY fund 10-month trend,pre_holdout,264,1996-01,0.0041116,0.95738,0.16919,macro
+spread,1,trend,HY fund 10-month trend,holdout,106,2018-01,-0.027616,-0.67069,0.74879,macro
+spread,1,sector_dd,Sector distance to default,full,370,1996-01,-0.0025755,0.18754,0.42562,macro
+spread,1,sector_dd,Sector distance to default,pre_holdout,264,1996-01,-0.01181,-1.4048,0.91997,macro
+spread,1,sector_dd,Sector distance to default,holdout,106,2018-01,0.020441,2.2161,0.013341,macro
+spread,1,sector_dd_chg,Change in sector distance to default,full,370,1996-01,-0.0094708,0.11285,0.45507,macro
+spread,1,sector_dd_chg,Change in sector distance to default,pre_holdout,264,1996-01,0.0040069,0.92481,0.17753,macro
+spread,1,sector_dd_chg,Change in sector distance to default,holdout,106,2018-01,-0.043064,-0.85425,0.80352,macro
+spread,1,gap,Spread versus fundamentals gap,full,370,1996-01,-0.026073,-1.1,0.86434,macro
+spread,1,gap,Spread versus fundamentals gap,pre_holdout,264,1996-01,-0.034996,-1.2267,0.89003,macro
+spread,1,gap,Spread versus fundamentals gap,holdout,106,2018-01,-0.0038329,0.2366,0.40648,macro
+spread,1,creditcast,"CreditCast: DD level, DD change and gap",full,370,1996-01,-0.038239,-0.022372,0.50892,macro
+spread,1,creditcast,"CreditCast: DD level, DD change and gap",pre_holdout,264,1996-01,-0.037036,0.065214,0.474,macro
+spread,1,creditcast,"CreditCast: DD level, DD change and gap",holdout,106,2018-01,-0.041237,-0.1757,0.56973,macro
+spread,1,kitchen_sink,All macro signals together,full,370,1996-01,-0.075219,1.195,0.11605,macro
+spread,1,kitchen_sink,All macro signals together,pre_holdout,264,1996-01,-0.066504,1.3826,0.083396,macro
+spread,1,kitchen_sink,All macro signals together,holdout,106,2018-01,-0.096939,-0.3921,0.65251,macro
+spread,3,momentum,Spread momentum (3-month change),full,368,1996-01,-0.031341,-1.8617,0.96868,macro
+spread,3,momentum,Spread momentum (3-month change),pre_holdout,264,1996-01,-0.028152,-1.4103,0.92077,macro
+spread,3,momentum,Spread momentum (3-month change),holdout,104,2018-01,-0.045338,-1.4082,0.92046,macro
+spread,3,carry,Spread level (carry),full,368,1996-01,-0.011927,0.80988,0.20901,macro
+spread,3,carry,Spread level (carry),pre_holdout,264,1996-01,-0.034028,0.3032,0.38087,macro
+spread,3,carry,Spread level (carry),holdout,104,2018-01,0.085094,1.7991,0.036005,macro
+spread,3,ebp,Fed excess bond premium,full,368,1996-01,-0.035622,-1.144,0.87368,macro
+spread,3,ebp,Fed excess bond premium,pre_holdout,264,1996-01,-0.049797,-1.6451,0.95003,macro
+spread,3,ebp,Fed excess bond premium,holdout,104,2018-01,0.026604,1.2254,0.11021,macro
+spread,3,sloos,Bank lending standards,full,368,1996-01,-0.050799,-0.97235,0.83456,macro
+spread,3,sloos,Bank lending standards,pre_holdout,264,1996-01,-0.065905,-1.059,0.85519,macro
+spread,3,sloos,Bank lending standards,holdout,104,2018-01,0.015516,2.1882,0.014327,macro
+spread,3,vix,VIX,full,368,1996-01,-0.016712,-0.065678,0.52618,macro
+spread,3,vix,VIX,pre_holdout,264,1996-01,-0.035282,-1.1058,0.86559,macro
+spread,3,vix,VIX,holdout,104,2018-01,0.064809,1.6387,0.050638,macro
+spread,3,trend,HY fund 10-month trend,full,368,1996-01,-0.034864,-0.9205,0.82134,macro
+spread,3,trend,HY fund 10-month trend,pre_holdout,264,1996-01,-0.037002,-0.74975,0.7733,macro
+spread,3,trend,HY fund 10-month trend,holdout,104,2018-01,-0.025476,-1.0487,0.85284,macro
+spread,3,sector_dd,Sector distance to default,full,368,1996-01,-0.0046482,0.67629,0.24943,macro
+spread,3,sector_dd,Sector distance to default,pre_holdout,264,1996-01,-0.028535,-1.2162,0.88804,macro
+spread,3,sector_dd,Sector distance to default,holdout,104,2018-01,0.10021,2.753,0.0029528,macro
+spread,3,sector_dd_chg,Change in sector distance to default,full,368,1996-01,-0.025689,-1.109,0.86628,macro
+spread,3,sector_dd_chg,Change in sector distance to default,pre_holdout,264,1996-01,-0.012044,-0.37822,0.64737,macro
+spread,3,sector_dd_chg,Change in sector distance to default,holdout,104,2018-01,-0.085585,-1.2397,0.89246,macro
+spread,3,gap,Spread versus fundamentals gap,full,366,1996-03,-0.053632,-0.38751,0.65081,macro
+spread,3,gap,Spread versus fundamentals gap,pre_holdout,262,1996-03,-0.050744,-0.34439,0.63472,macro
+spread,3,gap,Spread versus fundamentals gap,holdout,104,2018-01,-0.066276,-0.18542,0.57355,macro
+spread,3,creditcast,"CreditCast: DD level, DD change and gap",full,366,1996-03,-0.076165,-0.040332,0.51609,macro
+spread,3,creditcast,"CreditCast: DD level, DD change and gap",pre_holdout,262,1996-03,-0.059498,0.1219,0.45149,macro
+spread,3,creditcast,"CreditCast: DD level, DD change and gap",holdout,104,2018-01,-0.14914,-0.37371,0.64569,macro
+spread,3,kitchen_sink,All macro signals together,full,366,1996-03,-0.12645,0.46102,0.32239,macro
+spread,3,kitchen_sink,All macro signals together,pre_holdout,262,1996-03,-0.12435,0.61803,0.26828,macro
+spread,3,kitchen_sink,All macro signals together,holdout,104,2018-01,-0.13564,-0.60226,0.7265,macro
+spread,12,momentum,Spread momentum (3-month change),full,359,1996-01,-0.050641,-1.1684,0.87867,macro
+spread,12,momentum,Spread momentum (3-month change),pre_holdout,264,1996-01,-0.06319,-1.4937,0.93237,macro
+spread,12,momentum,Spread momentum (3-month change),holdout,95,2018-01,0.054137,1.3703,0.085293,macro
+spread,12,carry,Spread level (carry),full,359,1996-01,0.14546,1.6064,0.054091,macro
+spread,12,carry,Spread level (carry),pre_holdout,264,1996-01,0.13938,1.3966,0.08126,macro
+spread,12,carry,Spread level (carry),holdout,95,2018-01,0.19619,1.7909,0.036658,macro
+spread,12,ebp,Fed excess bond premium,full,359,1996-01,-0.002793,0.68291,0.24733,macro
+spread,12,ebp,Fed excess bond premium,pre_holdout,264,1996-01,-0.008586,0.378,0.35271,macro
+spread,12,ebp,Fed excess bond premium,holdout,95,2018-01,0.045576,2.3555,0.0092487,macro
+spread,12,sloos,Bank lending standards,full,356,1996-04,-0.054531,-0.58679,0.72133,macro
+spread,12,sloos,Bank lending standards,pre_holdout,261,1996-04,-0.090675,-1.6826,0.95377,macro
+spread,12,sloos,Bank lending standards,holdout,95,2018-01,0.24678,2.9597,0.0015396,macro
+spread,12,vix,VIX,full,359,1996-01,-0.072562,-0.10832,0.54313,macro
+spread,12,vix,VIX,pre_holdout,264,1996-01,-0.12021,-1.2173,0.88826,macro
+spread,12,vix,VIX,holdout,95,2018-01,0.32526,1.8265,0.033885,macro
+spread,12,trend,HY fund 10-month trend,full,359,1996-01,-0.10358,-1.066,0.85679,macro
+spread,12,trend,HY fund 10-month trend,pre_holdout,264,1996-01,-0.1252,-1.2872,0.90098,macro
+spread,12,trend,HY fund 10-month trend,holdout,95,2018-01,0.077,1.3521,0.088173,macro
+spread,12,sector_dd,Sector distance to default,full,359,1996-01,0.040378,1.9426,0.026031,macro
+spread,12,sector_dd,Sector distance to default,pre_holdout,264,1996-01,0.0020974,0.90484,0.18278,macro
+spread,12,sector_dd,Sector distance to default,holdout,95,2018-01,0.36001,3.8075,7.0179e-05,macro
+spread,12,sector_dd_chg,Change in sector distance to default,full,359,1996-01,-0.076698,-2.4221,0.99228,macro
+spread,12,sector_dd_chg,Change in sector distance to default,pre_holdout,264,1996-01,-0.079476,-2.3626,0.99093,macro
+spread,12,sector_dd_chg,Change in sector distance to default,holdout,95,2018-01,-0.053504,-0.86449,0.80634,macro
+spread,12,gap,Spread versus fundamentals gap,full,348,1996-12,-0.070983,0.79611,0.21298,macro
+spread,12,gap,Spread versus fundamentals gap,pre_holdout,253,1996-12,-0.013024,0.92765,0.17679,macro
+spread,12,gap,Spread versus fundamentals gap,holdout,95,2018-01,-0.55406,-0.33235,0.63019,macro
+spread,12,creditcast,"CreditCast: DD level, DD change and gap",full,348,1996-12,-0.10937,0.89572,0.1852,macro
+spread,12,creditcast,"CreditCast: DD level, DD change and gap",pre_holdout,253,1996-12,-0.051149,0.74899,0.22693,macro
+spread,12,creditcast,"CreditCast: DD level, DD change and gap",holdout,95,2018-01,-0.59463,0.56643,0.28555,macro
+spread,12,kitchen_sink,All macro signals together,full,348,1996-12,-0.068512,1.2745,0.10124,macro
+spread,12,kitchen_sink,All macro signals together,pre_holdout,253,1996-12,-0.05966,1.1683,0.12135,macro
+spread,12,kitchen_sink,All macro signals together,holdout,95,2018-01,-0.14229,1.3025,0.096374,macro
+hy_vs_tsy,1,momentum,Spread momentum (3-month change),full,370,1996-01,-0.033328,-1.0616,0.85578,macro
+hy_vs_tsy,1,momentum,Spread momentum (3-month change),pre_holdout,264,1996-01,-0.036919,-0.88502,0.81193,macro
+hy_vs_tsy,1,momentum,Spread momentum (3-month change),holdout,106,2018-01,-0.021182,-1.3963,0.91869,macro
+hy_vs_tsy,1,carry,Spread level (carry),full,370,1996-01,-0.031165,-0.67218,0.74926,macro
+hy_vs_tsy,1,carry,Spread level (carry),pre_holdout,264,1996-01,-0.044424,-0.92238,0.82183,macro
+hy_vs_tsy,1,carry,Spread level (carry),holdout,106,2018-01,0.013675,1.3603,0.086864,macro
+hy_vs_tsy,1,ebp,Fed excess bond premium,full,370,1996-01,-0.019054,-0.82364,0.79493,macro
+hy_vs_tsy,1,ebp,Fed excess bond premium,pre_holdout,264,1996-01,-0.02651,-0.94012,0.82642,macro
+hy_vs_tsy,1,ebp,Fed excess bond premium,holdout,106,2018-01,0.0061607,1.0682,0.14272,macro
+hy_vs_tsy,1,sloos,Bank lending standards,full,370,1996-01,-0.011111,-0.069953,0.52788,macro
+hy_vs_tsy,1,sloos,Bank lending standards,pre_holdout,264,1996-01,-0.0085224,0.098022,0.46096,macro
+hy_vs_tsy,1,sloos,Bank lending standards,holdout,106,2018-01,-0.019884,-2.167,0.98488,macro
+hy_vs_tsy,1,vix,VIX,full,370,1996-01,-0.036539,-0.10716,0.54267,macro
+hy_vs_tsy,1,vix,VIX,pre_holdout,264,1996-01,-0.040606,0.021589,0.49139,macro
+hy_vs_tsy,1,vix,VIX,holdout,106,2018-01,-0.022754,-1.1914,0.88326,macro
+hy_vs_tsy,1,trend,HY fund 10-month trend,full,370,1996-01,-0.026711,0.21963,0.41308,macro
+hy_vs_tsy,1,trend,HY fund 10-month trend,pre_holdout,264,1996-01,-0.021427,0.41866,0.33773,macro
+hy_vs_tsy,1,trend,HY fund 10-month trend,holdout,106,2018-01,-0.044581,-1.4718,0.92947,macro
+hy_vs_tsy,1,sector_dd,Sector distance to default,full,370,1996-01,-0.0051712,-0.21083,0.58349,macro
+hy_vs_tsy,1,sector_dd,Sector distance to default,pre_holdout,264,1996-01,-0.0090086,-0.43005,0.66642,macro
+hy_vs_tsy,1,sector_dd,Sector distance to default,holdout,106,2018-01,0.0078065,1.7916,0.036599,macro
+hy_vs_tsy,1,sector_dd_chg,Change in sector distance to default,full,370,1996-01,-0.0080028,-0.25582,0.60095,macro
+hy_vs_tsy,1,sector_dd_chg,Change in sector distance to default,pre_holdout,264,1996-01,-0.0025945,0.23882,0.40562,macro
+hy_vs_tsy,1,sector_dd_chg,Change in sector distance to default,holdout,106,2018-01,-0.026293,-1.7142,0.95675,macro
+hy_vs_tsy,1,gap,Spread versus fundamentals gap,full,370,1996-01,-0.044256,-0.9335,0.82472,macro
+hy_vs_tsy,1,gap,Spread versus fundamentals gap,pre_holdout,264,1996-01,-0.056263,-0.91676,0.82037,macro
+hy_vs_tsy,1,gap,Spread versus fundamentals gap,holdout,106,2018-01,-0.0033365,-0.41185,0.65977,macro
+hy_vs_tsy,1,creditcast,"CreditCast: DD level, DD change and gap",full,370,1996-01,-0.06013,-0.81667,0.79294,macro
+hy_vs_tsy,1,creditcast,"CreditCast: DD level, DD change and gap",pre_holdout,264,1996-01,-0.07161,-0.77205,0.77996,macro
+hy_vs_tsy,1,creditcast,"CreditCast: DD level, DD change and gap",holdout,106,2018-01,-0.021004,-0.51004,0.69499,macro
+hy_vs_tsy,1,kitchen_sink,All macro signals together,full,370,1996-01,-0.12292,-0.70306,0.75899,macro
+hy_vs_tsy,1,kitchen_sink,All macro signals together,pre_holdout,264,1996-01,-0.13917,-0.50913,0.69467,macro
+hy_vs_tsy,1,kitchen_sink,All macro signals together,holdout,106,2018-01,-0.067522,-1.6728,0.95282,macro
+hy_vs_tsy,3,momentum,Spread momentum (3-month change),full,368,1996-01,-0.014719,-1.4515,0.92668,macro
+hy_vs_tsy,3,momentum,Spread momentum (3-month change),pre_holdout,264,1996-01,-0.010978,-0.88758,0.81262,macro
+hy_vs_tsy,3,momentum,Spread momentum (3-month change),holdout,104,2018-01,-0.034988,-1.5864,0.94368,macro
+hy_vs_tsy,3,carry,Spread level (carry),full,368,1996-01,-0.050384,-0.2787,0.60976,macro
+hy_vs_tsy,3,carry,Spread level (carry),pre_holdout,264,1996-01,-0.06569,-0.60497,0.7274,macro
+hy_vs_tsy,3,carry,Spread level (carry),holdout,104,2018-01,0.032537,1.153,0.12446,macro
+hy_vs_tsy,3,ebp,Fed excess bond premium,full,368,1996-01,-0.068748,-0.83465,0.79804,macro
+hy_vs_tsy,3,ebp,Fed excess bond premium,pre_holdout,264,1996-01,-0.082954,-0.87432,0.80903,macro
+hy_vs_tsy,3,ebp,Fed excess bond premium,holdout,104,2018-01,0.0082132,0.71568,0.23709,macro
+hy_vs_tsy,3,sloos,Bank lending standards,full,368,1996-01,-0.045145,-0.20283,0.58037,macro
+hy_vs_tsy,3,sloos,Bank lending standards,pre_holdout,264,1996-01,-0.039464,-0.058122,0.52317,macro
+hy_vs_tsy,3,sloos,Bank lending standards,holdout,104,2018-01,-0.076188,-1.8625,0.96873,macro
+hy_vs_tsy,3,vix,VIX,full,368,1996-01,-0.007731,0.58041,0.28082,macro
+hy_vs_tsy,3,vix,VIX,pre_holdout,264,1996-01,-0.022892,-0.41426,0.66066,macro
+hy_vs_tsy,3,vix,VIX,holdout,104,2018-01,0.075124,1.9155,0.027714,macro
+hy_vs_tsy,3,trend,HY fund 10-month trend,full,368,1996-01,-0.032167,-0.71131,0.76156,macro
+hy_vs_tsy,3,trend,HY fund 10-month trend,pre_holdout,264,1996-01,-0.033034,-0.56562,0.71417,macro
+hy_vs_tsy,3,trend,HY fund 10-month trend,holdout,104,2018-01,-0.027474,-1.4291,0.92351,macro
+hy_vs_tsy,3,sector_dd,Sector distance to default,full,368,1996-01,-0.010692,-0.2321,0.59177,macro
+hy_vs_tsy,3,sector_dd,Sector distance to default,pre_holdout,264,1996-01,-0.020942,-0.81627,0.79283,macro
+hy_vs_tsy,3,sector_dd,Sector distance to default,holdout,104,2018-01,0.04484,1.9941,0.02307,macro
+hy_vs_tsy,3,sector_dd_chg,Change in sector distance to default,full,368,1996-01,-0.0079581,-0.89599,0.81487,macro
+hy_vs_tsy,3,sector_dd_chg,Change in sector distance to default,pre_holdout,264,1996-01,-0.0057882,-0.79527,0.78677,macro
+hy_vs_tsy,3,sector_dd_chg,Change in sector distance to default,holdout,104,2018-01,-0.019714,-0.41819,0.6621,macro
+hy_vs_tsy,3,gap,Spread versus fundamentals gap,full,366,1996-03,-0.07961,-1.1435,0.87358,macro
+hy_vs_tsy,3,gap,Spread versus fundamentals gap,pre_holdout,262,1996-03,-0.08869,-1.0908,0.86233,macro
+hy_vs_tsy,3,gap,Spread versus fundamentals gap,holdout,104,2018-01,-0.029445,-0.62283,0.7333,macro
+hy_vs_tsy,3,creditcast,"CreditCast: DD level, DD change and gap",full,366,1996-03,-0.097543,-1.1193,0.8685,macro
+hy_vs_tsy,3,creditcast,"CreditCast: DD level, DD change and gap",pre_holdout,262,1996-03,-0.105,-1.1063,0.8657,macro
+hy_vs_tsy,3,creditcast,"CreditCast: DD level, DD change and gap",holdout,104,2018-01,-0.056348,-0.24916,0.59838,macro
+hy_vs_tsy,3,kitchen_sink,All macro signals together,full,366,1996-03,-0.16811,0.39449,0.34661,macro
+hy_vs_tsy,3,kitchen_sink,All macro signals together,pre_holdout,262,1996-03,-0.17028,0.35919,0.35973,macro
+hy_vs_tsy,3,kitchen_sink,All macro signals together,holdout,104,2018-01,-0.15615,0.17226,0.43162,macro
+hy_vs_tsy,12,momentum,Spread momentum (3-month change),full,359,1996-01,-0.015872,-0.016831,0.50671,macro
+hy_vs_tsy,12,momentum,Spread momentum (3-month change),pre_holdout,264,1996-01,-0.019879,-0.10513,0.54186,macro
+hy_vs_tsy,12,momentum,Spread momentum (3-month change),holdout,95,2018-01,0.024267,1.2579,0.10422,macro
+hy_vs_tsy,12,carry,Spread level (carry),full,359,1996-01,-0.04245,0.58552,0.2791,macro
+hy_vs_tsy,12,carry,Spread level (carry),pre_holdout,264,1996-01,-0.035606,0.48959,0.31221,macro
+hy_vs_tsy,12,carry,Spread level (carry),holdout,95,2018-01,-0.111,0.46864,0.31966,macro
+hy_vs_tsy,12,ebp,Fed excess bond premium,full,359,1996-01,-0.17165,-0.83077,0.79695,macro
+hy_vs_tsy,12,ebp,Fed excess bond premium,pre_holdout,264,1996-01,-0.18477,-0.83117,0.79706,macro
+hy_vs_tsy,12,ebp,Fed excess bond premium,holdout,95,2018-01,-0.040203,-0.13107,0.55214,macro
+hy_vs_tsy,12,sloos,Bank lending standards,full,356,1996-04,-0.097572,-1.0617,0.85581,macro
+hy_vs_tsy,12,sloos,Bank lending standards,pre_holdout,261,1996-04,-0.11019,-1.1285,0.87044,macro
+hy_vs_tsy,12,sloos,Bank lending standards,holdout,95,2018-01,0.042021,1.9813,0.023779,macro
+hy_vs_tsy,12,vix,VIX,full,359,1996-01,-0.075939,-0.3386,0.63255,macro
+hy_vs_tsy,12,vix,VIX,pre_holdout,264,1996-01,-0.10633,-0.72602,0.76609,macro
+hy_vs_tsy,12,vix,VIX,holdout,95,2018-01,0.25297,1.7288,0.041923,macro
+hy_vs_tsy,12,trend,HY fund 10-month trend,full,359,1996-01,-0.094144,-0.54288,0.70639,macro
+hy_vs_tsy,12,trend,HY fund 10-month trend,pre_holdout,264,1996-01,-0.10885,-0.6004,0.72588,macro
+hy_vs_tsy,12,trend,HY fund 10-month trend,holdout,95,2018-01,0.053163,1.7009,0.044482,macro
+hy_vs_tsy,12,sector_dd,Sector distance to default,full,359,1996-01,-0.052246,-0.35434,0.63846,macro
+hy_vs_tsy,12,sector_dd,Sector distance to default,pre_holdout,264,1996-01,-0.065987,-0.6238,0.73362,macro
+hy_vs_tsy,12,sector_dd,Sector distance to default,holdout,95,2018-01,0.085382,1.7204,0.042676,macro
+hy_vs_tsy,12,sector_dd_chg,Change in sector distance to default,full,359,1996-01,-0.027801,-1.5725,0.94209,macro
+hy_vs_tsy,12,sector_dd_chg,Change in sector distance to default,pre_holdout,264,1996-01,-0.019775,-1.0765,0.85915,macro
+hy_vs_tsy,12,sector_dd_chg,Change in sector distance to default,holdout,95,2018-01,-0.10819,-1.6675,0.95229,macro
+hy_vs_tsy,12,gap,Spread versus fundamentals gap,full,348,1996-12,-0.248,-1.3019,0.90353,macro
+hy_vs_tsy,12,gap,Spread versus fundamentals gap,pre_holdout,253,1996-12,-0.2408,-1.2041,0.88572,macro
+hy_vs_tsy,12,gap,Spread versus fundamentals gap,holdout,95,2018-01,-0.32746,-0.85424,0.80352,macro
+hy_vs_tsy,12,creditcast,"CreditCast: DD level, DD change and gap",full,348,1996-12,-0.31763,-0.88796,0.81272,macro
+hy_vs_tsy,12,creditcast,"CreditCast: DD level, DD change and gap",pre_holdout,253,1996-12,-0.27729,-0.75008,0.7734,macro
+hy_vs_tsy,12,creditcast,"CreditCast: DD level, DD change and gap",holdout,95,2018-01,-0.76278,-2.6784,0.9963,macro
+hy_vs_tsy,12,kitchen_sink,All macro signals together,full,348,1996-12,-0.4196,0.63342,0.26323,macro
+hy_vs_tsy,12,kitchen_sink,All macro signals together,pre_holdout,253,1996-12,-0.40192,0.49499,0.3103,macro
+hy_vs_tsy,12,kitchen_sink,All macro signals together,holdout,95,2018-01,-0.61468,0.78727,0.21556,macro
+xr_hy,1,momentum,Spread momentum (3-month change),full,370,1996-01,-0.033976,-1.266,0.89724,macro
+xr_hy,1,momentum,Spread momentum (3-month change),pre_holdout,264,1996-01,-0.043488,-1.1629,0.87756,macro
+xr_hy,1,momentum,Spread momentum (3-month change),holdout,106,2018-01,-0.0091311,-1.4274,0.92326,macro
+xr_hy,1,carry,Spread level (carry),full,370,1996-01,-0.0096638,0.13264,0.44724,macro
+xr_hy,1,carry,Spread level (carry),pre_holdout,264,1996-01,-0.026429,-0.45761,0.67638,macro
+xr_hy,1,carry,Spread level (carry),holdout,106,2018-01,0.034094,2.41,0.0079753,macro
+xr_hy,1,ebp,Fed excess bond premium,full,370,1996-01,-0.015913,-0.44633,0.67232,macro
+xr_hy,1,ebp,Fed excess bond premium,pre_holdout,264,1996-01,-0.029184,-0.77117,0.7797,macro
+xr_hy,1,ebp,Fed excess bond premium,holdout,106,2018-01,0.018743,2.4818,0.0065363,macro
+xr_hy,1,sloos,Bank lending standards,full,370,1996-01,-0.012278,-0.36922,0.64402,macro
+xr_hy,1,sloos,Bank lending standards,pre_holdout,264,1996-01,-0.014044,-0.26204,0.60335,macro
+xr_hy,1,sloos,Bank lending standards,holdout,106,2018-01,-0.0076628,-2.3439,0.99046,macro
+xr_hy,1,vix,VIX,full,370,1996-01,-0.038141,-0.52363,0.69973,macro
+xr_hy,1,vix,VIX,pre_holdout,264,1996-01,-0.049869,-0.44773,0.67282,macro
+xr_hy,1,vix,VIX,holdout,106,2018-01,-0.0075061,-0.69584,0.75674,macro
+xr_hy,1,trend,HY fund 10-month trend,full,370,1996-01,-0.033136,-0.48168,0.68499,macro
+xr_hy,1,trend,HY fund 10-month trend,pre_holdout,264,1996-01,-0.039695,-0.36383,0.64201,macro
+xr_hy,1,trend,HY fund 10-month trend,holdout,106,2018-01,-0.016016,-1.102,0.86477,macro
+xr_hy,1,sector_dd,Sector distance to default,full,370,1996-01,0.0096283,2.2811,0.011272,macro
+xr_hy,1,sector_dd,Sector distance to default,pre_holdout,264,1996-01,-0.00031092,0.53914,0.2949,macro
+xr_hy,1,sector_dd,Sector distance to default,holdout,106,2018-01,0.035569,2.8383,0.0022678,macro
+xr_hy,1,sector_dd_chg,Change in sector distance to default,full,370,1996-01,-0.0052034,-1.0691,0.8575,macro
+xr_hy,1,sector_dd_chg,Change in sector distance to default,pre_holdout,264,1996-01,-0.0063992,-1.2801,0.89974,macro
+xr_hy,1,sector_dd_chg,Change in sector distance to default,holdout,106,2018-01,-0.0020798,-0.0033011,0.50132,macro
+xr_hy,1,gap,Spread versus fundamentals gap,full,370,1996-01,-0.037664,-0.72088,0.76451,macro
+xr_hy,1,gap,Spread versus fundamentals gap,pre_holdout,264,1996-01,-0.05369,-0.77565,0.78102,macro
+xr_hy,1,gap,Spread versus fundamentals gap,holdout,106,2018-01,0.0043928,1.3348,0.090979,macro
+xr_hy,1,creditcast,"CreditCast: DD level, DD change and gap",full,370,1996-01,-0.04635,0.27554,0.39145,macro
+xr_hy,1,creditcast,"CreditCast: DD level, DD change and gap",pre_holdout,264,1996-01,-0.071779,-0.025592,0.51021,macro
+xr_hy,1,creditcast,"CreditCast: DD level, DD change and gap",holdout,106,2018-01,0.020384,2.3891,0.0084439,macro
+xr_hy,1,kitchen_sink,All macro signals together,full,370,1996-01,-0.12664,-0.24242,0.59577,macro
+xr_hy,1,kitchen_sink,All macro signals together,pre_holdout,264,1996-01,-0.16063,-0.27141,0.60696,macro
+xr_hy,1,kitchen_sink,All macro signals together,holdout,106,2018-01,-0.037448,0.14059,0.4441,macro
+xr_hy,3,momentum,Spread momentum (3-month change),full,368,1996-01,-0.023329,-1.3602,0.91311,macro
+xr_hy,3,momentum,Spread momentum (3-month change),pre_holdout,264,1996-01,-0.023782,-1.0867,0.86142,macro
+xr_hy,3,momentum,Spread momentum (3-month change),holdout,104,2018-01,-0.021424,-1.682,0.95372,macro
+xr_hy,3,carry,Spread level (carry),full,368,1996-01,0.0068362,0.9825,0.16293,macro
+xr_hy,3,carry,Spread level (carry),pre_holdout,264,1996-01,-0.019533,0.020615,0.49178,macro
+xr_hy,3,carry,Spread level (carry),holdout,104,2018-01,0.11754,2.5076,0.0060771,macro
+xr_hy,3,ebp,Fed excess bond premium,full,368,1996-01,-0.060988,-0.65022,0.74223,macro
+xr_hy,3,ebp,Fed excess bond premium,pre_holdout,264,1996-01,-0.087943,-0.91732,0.82051,macro
+xr_hy,3,ebp,Fed excess bond premium,holdout,104,2018-01,0.052296,2.2999,0.010727,macro
+xr_hy,3,sloos,Bank lending standards,full,368,1996-01,-0.043378,-0.54278,0.70636,macro
+xr_hy,3,sloos,Bank lending standards,pre_holdout,264,1996-01,-0.048066,-0.45901,0.67689,macro
+xr_hy,3,sloos,Bank lending standards,holdout,104,2018-01,-0.02373,-1.9631,0.97518,macro
+xr_hy,3,vix,VIX,full,368,1996-01,0.031152,2.2544,0.012085,macro
+xr_hy,3,vix,VIX,pre_holdout,264,1996-01,0.022257,1.7477,0.040257,macro
+xr_hy,3,vix,VIX,holdout,104,2018-01,0.068395,1.4632,0.071706,macro
+xr_hy,3,trend,HY fund 10-month trend,full,368,1996-01,-0.038663,-1.3623,0.91344,macro
+xr_hy,3,trend,HY fund 10-month trend,pre_holdout,264,1996-01,-0.045483,-1.2869,0.90093,macro
+xr_hy,3,trend,HY fund 10-month trend,holdout,104,2018-01,-0.010028,-1.8211,0.9657,macro
+xr_hy,3,sector_dd,Sector distance to default,full,368,1996-01,0.03104,2.6519,0.0040015,macro
+xr_hy,3,sector_dd,Sector distance to default,pre_holdout,264,1996-01,0.0071837,1.2425,0.10703,macro
+xr_hy,3,sector_dd,Sector distance to default,holdout,104,2018-01,0.1312,2.822,0.0023865,macro
+xr_hy,3,sector_dd_chg,Change in sector distance to default,full,368,1996-01,-0.00099737,0.46532,0.32085,macro
+xr_hy,3,sector_dd_chg,Change in sector distance to default,pre_holdout,264,1996-01,-0.0069796,-0.58979,0.72233,macro
+xr_hy,3,sector_dd_chg,Change in sector distance to default,holdout,104,2018-01,0.024161,0.77776,0.21836,macro
+xr_hy,3,gap,Spread versus fundamentals gap,full,366,1996-03,-0.067518,-0.64567,0.74075,macro
+xr_hy,3,gap,Spread versus fundamentals gap,pre_holdout,262,1996-03,-0.089744,-0.79787,0.78753,macro
+xr_hy,3,gap,Spread versus fundamentals gap,holdout,104,2018-01,0.025139,1.9964,0.022943,macro
+xr_hy,3,creditcast,"CreditCast: DD level, DD change and gap",full,366,1996-03,-0.087656,0.2506,0.40106,macro
+xr_hy,3,creditcast,"CreditCast: DD level, DD change and gap",pre_holdout,262,1996-03,-0.13026,-0.3332,0.63051,macro
+xr_hy,3,creditcast,"CreditCast: DD level, DD change and gap",holdout,104,2018-01,0.089959,2.7812,0.0027076,macro
+xr_hy,3,kitchen_sink,All macro signals together,full,366,1996-03,-0.2117,0.48167,0.31502,macro
+xr_hy,3,kitchen_sink,All macro signals together,pre_holdout,262,1996-03,-0.23323,0.34302,0.36579,macro
+xr_hy,3,kitchen_sink,All macro signals together,holdout,104,2018-01,-0.12195,0.67264,0.25059,macro
+xr_hy,12,momentum,Spread momentum (3-month change),full,359,1996-01,0.00233,0.42929,0.33385,macro
+xr_hy,12,momentum,Spread momentum (3-month change),pre_holdout,264,1996-01,0.00037,0.36108,0.35902,macro
+xr_hy,12,momentum,Spread momentum (3-month change),holdout,95,2018-01,0.014802,1.3331,0.091245,macro
+xr_hy,12,carry,Spread level (carry),full,359,1996-01,0.054073,1.9853,0.023553,macro
+xr_hy,12,carry,Spread level (carry),pre_holdout,264,1996-01,0.034123,1.299,0.096967,macro
+xr_hy,12,carry,Spread level (carry),holdout,95,2018-01,0.18046,2.0122,0.022101,macro
+xr_hy,12,ebp,Fed excess bond premium,full,359,1996-01,-0.20075,-0.36946,0.64411,macro
+xr_hy,12,ebp,Fed excess bond premium,pre_holdout,264,1996-01,-0.26515,-0.63589,0.73758,macro
+xr_hy,12,ebp,Fed excess bond premium,holdout,95,2018-01,0.20796,1.6698,0.047483,macro
+xr_hy,12,sloos,Bank lending standards,full,356,1996-04,-0.092165,-0.88134,0.81093,macro
+xr_hy,12,sloos,Bank lending standards,pre_holdout,261,1996-04,-0.12051,-1.4661,0.92869,macro
+xr_hy,12,sloos,Bank lending standards,holdout,95,2018-01,0.084962,1.3501,0.088496,macro
+xr_hy,12,vix,VIX,full,359,1996-01,-0.11755,-0.63792,0.73824,macro
+xr_hy,12,vix,VIX,pre_holdout,264,1996-01,-0.13312,-1.0175,0.84555,macro
+xr_hy,12,vix,VIX,holdout,95,2018-01,-0.020534,0.86496,0.19353,macro
+xr_hy,12,trend,HY fund 10-month trend,full,359,1996-01,-0.055702,-0.84989,0.80231,macro
+xr_hy,12,trend,HY fund 10-month trend,pre_holdout,264,1996-01,-0.061818,-0.85254,0.80304,macro
+xr_hy,12,trend,HY fund 10-month trend,holdout,95,2018-01,-0.01696,-0.074915,0.52986,macro
+xr_hy,12,sector_dd,Sector distance to default,full,359,1996-01,0.060964,2.534,0.0056388,macro
+xr_hy,12,sector_dd,Sector distance to default,pre_holdout,264,1996-01,0.050305,1.9168,0.027633,macro
+xr_hy,12,sector_dd,Sector distance to default,holdout,95,2018-01,0.12849,1.8243,0.034052,macro
+xr_hy,12,sector_dd_chg,Change in sector distance to default,full,359,1996-01,-0.019613,-1.0419,0.85128,macro
+xr_hy,12,sector_dd_chg,Change in sector distance to default,pre_holdout,264,1996-01,-0.025955,-1.4734,0.92967,macro
+xr_hy,12,sector_dd_chg,Change in sector distance to default,holdout,95,2018-01,0.020739,0.8449,0.19908,macro
+xr_hy,12,gap,Spread versus fundamentals gap,full,348,1996-12,-0.20528,-0.34378,0.63449,macro
+xr_hy,12,gap,Spread versus fundamentals gap,pre_holdout,253,1996-12,-0.25433,-0.50705,0.69394,macro
+xr_hy,12,gap,Spread versus fundamentals gap,holdout,95,2018-01,0.10329,2.1474,0.01588,macro
+xr_hy,12,creditcast,"CreditCast: DD level, DD change and gap",full,348,1996-12,-0.27944,0.16626,0.43398,macro
+xr_hy,12,creditcast,"CreditCast: DD level, DD change and gap",pre_holdout,253,1996-12,-0.30294,-0.011963,0.50477,macro
+xr_hy,12,creditcast,"CreditCast: DD level, DD change and gap",holdout,95,2018-01,-0.13161,1.4029,0.080325,macro
+xr_hy,12,kitchen_sink,All macro signals together,full,348,1996-12,-0.85567,-0.15425,0.56129,macro
+xr_hy,12,kitchen_sink,All macro signals together,pre_holdout,253,1996-12,-0.81662,-0.034899,0.51392,macro
+xr_hy,12,kitchen_sink,All macro signals together,holdout,95,2018-01,-1.1014,-0.68674,0.75388,macro
+spread,1,combination,Equal-weight combination of the 9 single signals,full,370,1996-01,-0.0062366,-0.14453,0.55746,macro
+spread,1,combination,Equal-weight combination of the 9 single signals,pre_holdout,264,1996-01,-0.0070188,-0.067241,0.52681,macro
+spread,1,combination,Equal-weight combination of the 9 single signals,holdout,106,2018-01,-0.0042869,-0.31219,0.62255,macro
+spread,3,combination,Equal-weight combination of the 9 single signals,full,366,1996-03,-0.013805,-0.81812,0.79336,macro
+spread,3,combination,Equal-weight combination of the 9 single signals,pre_holdout,262,1996-03,-0.022788,-1.3324,0.90863,macro
+spread,3,combination,Equal-weight combination of the 9 single signals,holdout,104,2018-01,0.025525,1.95,0.025588,macro
+spread,12,combination,Equal-weight combination of the 9 single signals,full,348,1996-12,0.029678,1.2179,0.11163,macro
+spread,12,combination,Equal-weight combination of the 9 single signals,pre_holdout,253,1996-12,0.0091781,0.49991,0.30857,macro
+spread,12,combination,Equal-weight combination of the 9 single signals,holdout,95,2018-01,0.20054,2.3985,0.0082321,macro
+hy_vs_tsy,1,combination,Equal-weight combination of the 9 single signals,full,370,1996-01,-0.015534,-0.48221,0.68517,macro
+hy_vs_tsy,1,combination,Equal-weight combination of the 9 single signals,pre_holdout,264,1996-01,-0.017608,-0.38126,0.64849,macro
+hy_vs_tsy,1,combination,Equal-weight combination of the 9 single signals,holdout,106,2018-01,-0.0085196,-1.9593,0.97496,macro
+hy_vs_tsy,3,combination,Equal-weight combination of the 9 single signals,full,366,1996-03,-0.022989,-0.7339,0.7685,macro
+hy_vs_tsy,3,combination,Equal-weight combination of the 9 single signals,pre_holdout,262,1996-03,-0.029106,-0.82772,0.79609,macro
+hy_vs_tsy,3,combination,Equal-weight combination of the 9 single signals,holdout,104,2018-01,0.010081,0.82801,0.20383,macro
+hy_vs_tsy,12,combination,Equal-weight combination of the 9 single signals,full,348,1996-12,-0.067922,-1.1087,0.86621,macro
+hy_vs_tsy,12,combination,Equal-weight combination of the 9 single signals,pre_holdout,253,1996-12,-0.079864,-1.2627,0.89665,macro
+hy_vs_tsy,12,combination,Equal-weight combination of the 9 single signals,holdout,95,2018-01,0.050846,0.94549,0.1722,macro
+xr_hy,1,combination,Equal-weight combination of the 9 single signals,full,370,1996-01,-0.015471,-0.66426,0.74674,macro
+xr_hy,1,combination,Equal-weight combination of the 9 single signals,pre_holdout,264,1996-01,-0.023823,-0.78271,0.7831,macro
+xr_hy,1,combination,Equal-weight combination of the 9 single signals,holdout,106,2018-01,0.0063436,1.9319,0.026683,macro
+xr_hy,3,combination,Equal-weight combination of the 9 single signals,full,366,1996-03,-0.0084155,-0.12608,0.55017,macro
+xr_hy,3,combination,Equal-weight combination of the 9 single signals,pre_holdout,262,1996-03,-0.022699,-0.71527,0.76278,macro
+xr_hy,3,combination,Equal-weight combination of the 9 single signals,holdout,104,2018-01,0.051363,1.9387,0.026266,macro
+xr_hy,12,combination,Equal-weight combination of the 9 single signals,full,348,1996-12,-0.033843,-0.44001,0.67003,macro
+xr_hy,12,combination,Equal-weight combination of the 9 single signals,pre_holdout,253,1996-12,-0.058192,-1.0138,0.84467,macro
+xr_hy,12,combination,Equal-weight combination of the 9 single signals,holdout,95,2018-01,0.11995,1.9861,0.02351,macro
+spread,1,firm_dd,Median firm distance to default,full,135,2015-08,-0.010579,0.70351,0.24087,firm
+spread,1,firm_dd,Median firm distance to default,pre_holdout,29,2015-08,0.036646,1.7047,0.044126,firm
+spread,1,firm_dd,Median firm distance to default,holdout,106,2018-01,-0.016514,0.52551,0.29962,firm
+spread,1,firm_breadth,Distress breadth (share of firms with DD < 2),full,135,2015-08,-0.065214,-0.25215,0.59954,firm
+spread,1,firm_breadth,Distress breadth (share of firms with DD < 2),pre_holdout,29,2015-08,-0.0044514,0.25836,0.39807,firm
+spread,1,firm_breadth,Distress breadth (share of firms with DD < 2),holdout,106,2018-01,-0.07285,-0.29679,0.61669,firm
+spread,1,firm_breadth_chg,Change in distress breadth,full,132,2015-11,-0.11613,-1.3327,0.90869,firm
+spread,1,firm_breadth_chg,Change in distress breadth,pre_holdout,26,2015-11,-0.064153,-0.45843,0.67668,firm
+spread,1,firm_breadth_chg,Change in distress breadth,holdout,106,2018-01,-0.12234,-1.2814,0.89998,firm
+spread,1,firm_dd_chg,Same-firm 3-month change in distance to default,full,134,2015-09,-0.042982,-1.283,0.90025,firm
+spread,1,firm_dd_chg,Same-firm 3-month change in distance to default,pre_holdout,28,2015-09,-0.015697,-0.098692,0.53931,firm
+spread,1,firm_dd_chg,Same-firm 3-month change in distance to default,holdout,106,2018-01,-0.046299,-1.2938,0.90213,firm
+spread,1,firm_edf,Debt-weighted default probability,full,135,2015-08,-0.056608,0.2374,0.40617,firm
+spread,1,firm_edf,Debt-weighted default probability,pre_holdout,29,2015-08,-0.009856,0.45543,0.3244,firm
+spread,1,firm_edf,Debt-weighted default probability,holdout,106,2018-01,-0.062483,0.15266,0.43933,firm
+spread,1,creditcast_firm,CreditCast firm gauge,full,134,2015-09,0.011306,1.7001,0.044554,firm
+spread,1,creditcast_firm,CreditCast firm gauge,pre_holdout,28,2015-09,-0.033908,-0.97657,0.83561,firm
+spread,1,creditcast_firm,CreditCast firm gauge,holdout,106,2018-01,0.016802,1.9751,0.024131,firm
+spread,3,firm_dd,Median firm distance to default,full,131,2015-10,0.052213,2.1469,0.015901,firm
+spread,3,firm_dd,Median firm distance to default,pre_holdout,27,2015-10,0.14895,2.0272,0.021321,firm
+spread,3,firm_dd,Median firm distance to default,holdout,104,2018-01,0.034692,1.8673,0.030928,firm
+spread,3,firm_breadth,Distress breadth (share of firms with DD < 2),full,131,2015-10,0.017362,1.9708,0.024376,firm
+spread,3,firm_breadth,Distress breadth (share of firms with DD < 2),pre_holdout,27,2015-10,0.11978,1.5221,0.063991,firm
+spread,3,firm_breadth,Distress breadth (share of firms with DD < 2),holdout,104,2018-01,-0.0011891,1.753,0.039805,firm
+spread,3,firm_breadth_chg,Change in distress breadth,full,128,2016-01,-0.056106,0.29139,0.38538,firm
+spread,3,firm_breadth_chg,Change in distress breadth,pre_holdout,24,2016-01,-0.18578,-0.91728,0.8205,firm
+spread,3,firm_breadth_chg,Change in distress breadth,holdout,104,2018-01,-0.035069,0.50415,0.30708,firm
+spread,3,firm_dd_chg,Same-firm 3-month change in distance to default,full,130,2015-11,-0.034845,-0.15453,0.5614,firm
+spread,3,firm_dd_chg,Same-firm 3-month change in distance to default,pre_holdout,26,2015-11,-0.0056487,0.11666,0.45356,firm
+spread,3,firm_dd_chg,Same-firm 3-month change in distance to default,holdout,104,2018-01,-0.039921,-0.20595,0.58159,firm
+spread,3,firm_edf,Debt-weighted default probability,full,131,2015-10,0.068261,2.0806,0.018736,firm
+spread,3,firm_edf,Debt-weighted default probability,pre_holdout,27,2015-10,0.17078,1.8959,0.028987,firm
+spread,3,firm_edf,Debt-weighted default probability,holdout,104,2018-01,0.049693,1.7976,0.036117,firm
+spread,3,creditcast_firm,CreditCast firm gauge,full,130,2015-11,0.10567,1.6848,0.046011,firm
+spread,3,creditcast_firm,CreditCast firm gauge,pre_holdout,26,2015-11,0.088462,1.4583,0.072382,firm
+spread,3,creditcast_firm,CreditCast firm gauge,holdout,104,2018-01,0.10866,1.56,0.059384,firm
+spread,12,firm_dd,Median firm distance to default,full,113,2016-07,-0.022695,1.5449,0.061188,firm
+spread,12,firm_dd,Median firm distance to default,pre_holdout,18,2016-07,0.27702,2.0712,0.019168,firm
+spread,12,firm_dd,Median firm distance to default,holdout,95,2018-01,-0.073479,1.4602,0.072123,firm
+spread,12,firm_breadth,Distress breadth (share of firms with DD < 2),full,113,2016-07,-0.3977,1.5032,0.06639,firm
+spread,12,firm_breadth,Distress breadth (share of firms with DD < 2),pre_holdout,18,2016-07,0.48465,1.6503,0.049436,firm
+spread,12,firm_breadth,Distress breadth (share of firms with DD < 2),holdout,95,2018-01,-0.5472,1.4052,0.079975,firm
+spread,12,firm_breadth_chg,Change in distress breadth,full,110,2016-10,-0.031483,0.60019,0.27419,firm
+spread,12,firm_breadth_chg,Change in distress breadth,pre_holdout,15,2016-10,-0.12229,-1.9592,0.97496,firm
+spread,12,firm_breadth_chg,Change in distress breadth,holdout,95,2018-01,-0.020221,0.69355,0.24398,firm
+spread,12,firm_dd_chg,Same-firm 3-month change in distance to default,full,112,2016-08,-0.043279,0.19778,0.42161,firm
+spread,12,firm_dd_chg,Same-firm 3-month change in distance to default,pre_holdout,17,2016-08,-0.085778,-1.8106,0.9649,firm
+spread,12,firm_dd_chg,Same-firm 3-month change in distance to default,holdout,95,2018-01,-0.036806,0.33832,0.36756,firm
+spread,12,firm_edf,Debt-weighted default probability,full,113,2016-07,-0.44087,1.5309,0.062901,firm
+spread,12,firm_edf,Debt-weighted default probability,pre_holdout,18,2016-07,0.6263,1.8135,0.034876,firm
+spread,12,firm_edf,Debt-weighted default probability,holdout,95,2018-01,-0.6217,1.3796,0.083858,firm
+spread,12,creditcast_firm,CreditCast firm gauge,full,112,2016-08,0.25308,1.7349,0.041378,firm
+spread,12,creditcast_firm,CreditCast firm gauge,pre_holdout,17,2016-08,-1.072,-2.0957,0.98194,firm
+spread,12,creditcast_firm,CreditCast firm gauge,holdout,95,2018-01,0.45489,2.1144,0.01724,firm
+hy_vs_tsy,1,firm_dd,Median firm distance to default,full,135,2015-08,-0.0077767,1.1208,0.13118,firm
+hy_vs_tsy,1,firm_dd,Median firm distance to default,pre_holdout,29,2015-08,-0.0037613,0.59505,0.2759,firm
+hy_vs_tsy,1,firm_dd,Median firm distance to default,holdout,106,2018-01,-0.0083419,1.0041,0.15767,firm
+hy_vs_tsy,1,firm_breadth,Distress breadth (share of firms with DD < 2),full,135,2015-08,-0.039096,-0.063792,0.52543,firm
+hy_vs_tsy,1,firm_breadth,Distress breadth (share of firms with DD < 2),pre_holdout,29,2015-08,-0.073641,-0.5586,0.71178,firm
+hy_vs_tsy,1,firm_breadth,Distress breadth (share of firms with DD < 2),holdout,106,2018-01,-0.034233,0.08164,0.46747,firm
+hy_vs_tsy,1,firm_breadth_chg,Change in distress breadth,full,132,2015-11,-0.044479,-1.7336,0.95851,firm
+hy_vs_tsy,1,firm_breadth_chg,Change in distress breadth,pre_holdout,26,2015-11,-0.037492,-0.10626,0.54231,firm
+hy_vs_tsy,1,firm_breadth_chg,Change in distress breadth,holdout,106,2018-01,-0.045086,-1.7787,0.96235,firm
+hy_vs_tsy,1,firm_dd_chg,Same-firm 3-month change in distance to default,full,134,2015-09,-0.010097,-0.1797,0.57131,firm
+hy_vs_tsy,1,firm_dd_chg,Same-firm 3-month change in distance to default,pre_holdout,28,2015-09,0.0025634,0.37665,0.35322,firm
+hy_vs_tsy,1,firm_dd_chg,Same-firm 3-month change in distance to default,holdout,106,2018-01,-0.011587,-0.25905,0.6022,firm
+hy_vs_tsy,1,firm_edf,Debt-weighted default probability,full,135,2015-08,-0.0083703,0.87813,0.18994,firm
+hy_vs_tsy,1,firm_edf,Debt-weighted default probability,pre_holdout,29,2015-08,-0.053531,-0.10705,0.54262,firm
+hy_vs_tsy,1,firm_edf,Debt-weighted default probability,holdout,106,2018-01,-0.0020134,0.93466,0.17498,firm
+hy_vs_tsy,1,creditcast_firm,CreditCast firm gauge,full,134,2015-09,0.0087111,1.1328,0.12865,firm
+hy_vs_tsy,1,creditcast_firm,CreditCast firm gauge,pre_holdout,28,2015-09,0.025479,0.95597,0.16954,firm
+hy_vs_tsy,1,creditcast_firm,CreditCast firm gauge,holdout,106,2018-01,0.0067378,0.9113,0.18107,firm
+hy_vs_tsy,3,firm_dd,Median firm distance to default,full,131,2015-10,0.033235,2.0696,0.019245,firm
+hy_vs_tsy,3,firm_dd,Median firm distance to default,pre_holdout,27,2015-10,0.13854,1.3415,0.089881,firm
+hy_vs_tsy,3,firm_dd,Median firm distance to default,holdout,104,2018-01,0.017981,1.7808,0.03747,firm
+hy_vs_tsy,3,firm_breadth,Distress breadth (share of firms with DD < 2),full,131,2015-10,0.00018594,1.6423,0.050267,firm
+hy_vs_tsy,3,firm_breadth,Distress breadth (share of firms with DD < 2),pre_holdout,27,2015-10,-0.0049818,0.40212,0.3438,firm
+hy_vs_tsy,3,firm_breadth,Distress breadth (share of firms with DD < 2),holdout,104,2018-01,0.00093448,1.6083,0.053889,firm
+hy_vs_tsy,3,firm_breadth_chg,Change in distress breadth,full,128,2016-01,-0.0039032,0.81762,0.20679,firm
+hy_vs_tsy,3,firm_breadth_chg,Change in distress breadth,pre_holdout,24,2016-01,-0.11357,-1.2099,0.88684,firm
+hy_vs_tsy,3,firm_breadth_chg,Change in distress breadth,holdout,104,2018-01,0.0061825,0.88785,0.18731,firm
+hy_vs_tsy,3,firm_dd_chg,Same-firm 3-month change in distance to default,full,130,2015-11,0.041417,1.0366,0.14997,firm
+hy_vs_tsy,3,firm_dd_chg,Same-firm 3-month change in distance to default,pre_holdout,26,2015-11,-0.025889,-0.15448,0.56138,firm
+hy_vs_tsy,3,firm_dd_chg,Same-firm 3-month change in distance to default,holdout,104,2018-01,0.048533,1.0563,0.14541,firm
+hy_vs_tsy,3,firm_edf,Debt-weighted default probability,full,131,2015-10,0.048131,2.043,0.020528,firm
+hy_vs_tsy,3,firm_edf,Debt-weighted default probability,pre_holdout,27,2015-10,0.079578,1.0429,0.1485,firm
+hy_vs_tsy,3,firm_edf,Debt-weighted default probability,holdout,104,2018-01,0.043576,1.8045,0.035577,firm
+hy_vs_tsy,3,creditcast_firm,CreditCast firm gauge,full,130,2015-11,0.1037,1.613,0.053374,firm
+hy_vs_tsy,3,creditcast_firm,CreditCast firm gauge,pre_holdout,26,2015-11,0.22641,1.7262,0.042156,firm
+hy_vs_tsy,3,creditcast_firm,CreditCast firm gauge,holdout,104,2018-01,0.09073,1.3961,0.081345,firm
+hy_vs_tsy,12,firm_dd,Median firm distance to default,full,113,2016-07,-0.15805,1.228,0.10971,firm
+hy_vs_tsy,12,firm_dd,Median firm distance to default,pre_holdout,18,2016-07,0.66192,2.827,0.0023495,firm
+hy_vs_tsy,12,firm_dd,Median firm distance to default,holdout,95,2018-01,-0.24437,1.0057,0.15729,firm
+hy_vs_tsy,12,firm_breadth,Distress breadth (share of firms with DD < 2),full,113,2016-07,-0.48479,1.1964,0.11578,firm
+hy_vs_tsy,12,firm_breadth,Distress breadth (share of firms with DD < 2),pre_holdout,18,2016-07,0.65012,1.5148,0.06491,firm
+hy_vs_tsy,12,firm_breadth,Distress breadth (share of firms with DD < 2),holdout,95,2018-01,-0.60427,1.0201,0.15383,firm
+hy_vs_tsy,12,firm_breadth_chg,Change in distress breadth,full,110,2016-10,0.033116,1.1093,0.13364,firm
+hy_vs_tsy,12,firm_breadth_chg,Change in distress breadth,pre_holdout,15,2016-10,-0.1988,-1.5304,0.93704,firm
+hy_vs_tsy,12,firm_breadth_chg,Change in distress breadth,holdout,95,2018-01,0.046309,1.1721,0.12058,firm
+hy_vs_tsy,12,firm_dd_chg,Same-firm 3-month change in distance to default,full,112,2016-08,0.048641,1.2071,0.1137,firm
+hy_vs_tsy,12,firm_dd_chg,Same-firm 3-month change in distance to default,pre_holdout,17,2016-08,-0.16767,-0.65013,0.7422,firm
+hy_vs_tsy,12,firm_dd_chg,Same-firm 3-month change in distance to default,holdout,95,2018-01,0.066189,1.3154,0.094188,firm
+hy_vs_tsy,12,firm_edf,Debt-weighted default probability,full,113,2016-07,-0.73337,1.426,0.076939,firm
+hy_vs_tsy,12,firm_edf,Debt-weighted default probability,pre_holdout,18,2016-07,0.37426,1.5527,0.060249,firm
+hy_vs_tsy,12,firm_edf,Debt-weighted default probability,holdout,95,2018-01,-0.84998,1.2005,0.11498,firm
+hy_vs_tsy,12,creditcast_firm,CreditCast firm gauge,full,112,2016-08,0.10745,1.643,0.050194,firm
+hy_vs_tsy,12,creditcast_firm,CreditCast firm gauge,pre_holdout,17,2016-08,-0.028253,1.2166,0.11187,firm
+hy_vs_tsy,12,creditcast_firm,CreditCast firm gauge,holdout,95,2018-01,0.11846,1.5904,0.055869,firm
+xr_hy,1,firm_dd,Median firm distance to default,full,135,2015-08,-0.025726,0.51249,0.30416,firm
+xr_hy,1,firm_dd,Median firm distance to default,pre_holdout,29,2015-08,0.015304,0.82045,0.20598,firm
+xr_hy,1,firm_dd,Median firm distance to default,holdout,106,2018-01,-0.029779,0.35493,0.36132,firm
+xr_hy,1,firm_breadth,Distress breadth (share of firms with DD < 2),full,135,2015-08,-0.046378,-0.043501,0.51735,firm
+xr_hy,1,firm_breadth,Distress breadth (share of firms with DD < 2),pre_holdout,29,2015-08,-0.097047,-0.27485,0.60829,firm
+xr_hy,1,firm_breadth,Distress breadth (share of firms with DD < 2),holdout,106,2018-01,-0.041372,0.031664,0.48737,firm
+xr_hy,1,firm_breadth_chg,Change in distress breadth,full,132,2015-11,-0.024298,0.29112,0.38548,firm
+xr_hy,1,firm_breadth_chg,Change in distress breadth,pre_holdout,26,2015-11,-0.012329,0.67664,0.24932,firm
+xr_hy,1,firm_breadth_chg,Change in distress breadth,holdout,106,2018-01,-0.025049,0.11871,0.45275,firm
+xr_hy,1,firm_dd_chg,Same-firm 3-month change in distance to default,full,134,2015-09,-0.0031687,0.48593,0.31351,firm
+xr_hy,1,firm_dd_chg,Same-firm 3-month change in distance to default,pre_holdout,28,2015-09,0.020546,0.86216,0.1943,firm
+xr_hy,1,firm_dd_chg,Same-firm 3-month change in distance to default,holdout,106,2018-01,-0.0051543,0.34003,0.36692,firm
+xr_hy,1,firm_edf,Debt-weighted default probability,full,135,2015-08,-0.0082542,1.304,0.096117,firm
+xr_hy,1,firm_edf,Debt-weighted default probability,pre_holdout,29,2015-08,-0.10486,0.34275,0.36589,firm
+xr_hy,1,firm_edf,Debt-weighted default probability,holdout,106,2018-01,0.0012895,1.2645,0.10303,firm
+xr_hy,1,creditcast_firm,CreditCast firm gauge,full,134,2015-09,-0.0072583,0.8458,0.19883,firm
+xr_hy,1,creditcast_firm,CreditCast firm gauge,pre_holdout,28,2015-09,0.04905,1.8246,0.03403,firm
+xr_hy,1,creditcast_firm,CreditCast firm gauge,holdout,106,2018-01,-0.011973,0.54774,0.29194,firm
+xr_hy,3,firm_dd,Median firm distance to default,full,131,2015-10,-0.038113,0.95249,0.17043,firm
+xr_hy,3,firm_dd,Median firm distance to default,pre_holdout,27,2015-10,0.19275,1.6965,0.044892,firm
+xr_hy,3,firm_dd,Median firm distance to default,holdout,104,2018-01,-0.067486,0.67405,0.25014,firm
+xr_hy,3,firm_breadth,Distress breadth (share of firms with DD < 2),full,131,2015-10,-0.040049,0.93255,0.17553,firm
+xr_hy,3,firm_breadth,Distress breadth (share of firms with DD < 2),pre_holdout,27,2015-10,-0.0098103,0.42842,0.33417,firm
+xr_hy,3,firm_breadth,Distress breadth (share of firms with DD < 2),holdout,104,2018-01,-0.043896,0.86189,0.19437,firm
+xr_hy,3,firm_breadth_chg,Change in distress breadth,full,128,2016-01,0.018741,0.98929,0.16126,firm
+xr_hy,3,firm_breadth_chg,Change in distress breadth,pre_holdout,24,2016-01,-0.0060491,0.5558,0.28917,firm
+xr_hy,3,firm_breadth_chg,Change in distress breadth,holdout,104,2018-01,0.020796,0.98135,0.16321,firm
+xr_hy,3,firm_dd_chg,Same-firm 3-month change in distance to default,full,130,2015-11,0.037927,0.8993,0.18425,firm
+xr_hy,3,firm_dd_chg,Same-firm 3-month change in distance to default,pre_holdout,26,2015-11,0.066313,1.31,0.09509,firm
+xr_hy,3,firm_dd_chg,Same-firm 3-month change in distance to default,holdout,104,2018-01,0.035234,0.83896,0.20075,firm
+xr_hy,3,firm_edf,Debt-weighted default probability,full,131,2015-10,0.020273,1.6461,0.049874,firm
+xr_hy,3,firm_edf,Debt-weighted default probability,pre_holdout,27,2015-10,0.065688,1.09,0.13785,firm
+xr_hy,3,firm_edf,Debt-weighted default probability,holdout,104,2018-01,0.014495,1.3978,0.081081,firm
+xr_hy,3,creditcast_firm,CreditCast firm gauge,full,130,2015-11,0.044413,1.2262,0.11007,firm
+xr_hy,3,creditcast_firm,CreditCast firm gauge,pre_holdout,26,2015-11,0.27291,2.5548,0.0053119,firm
+xr_hy,3,creditcast_firm,CreditCast firm gauge,holdout,104,2018-01,0.022734,0.99764,0.15923,firm
+xr_hy,12,firm_dd,Median firm distance to default,full,113,2016-07,-0.20594,0.074591,0.47027,firm
+xr_hy,12,firm_dd,Median firm distance to default,pre_holdout,18,2016-07,0.31874,2.656,0.0039542,firm
+xr_hy,12,firm_dd,Median firm distance to default,holdout,95,2018-01,-0.28339,-0.26553,0.6047,firm
+xr_hy,12,firm_breadth,Distress breadth (share of firms with DD < 2),full,113,2016-07,-0.12551,0.81102,0.20868,firm
+xr_hy,12,firm_breadth,Distress breadth (share of firms with DD < 2),pre_holdout,18,2016-07,0.0075957,1.4754,0.070059,firm
+xr_hy,12,firm_breadth,Distress breadth (share of firms with DD < 2),holdout,95,2018-01,-0.14516,0.76298,0.22274,firm
+xr_hy,12,firm_breadth_chg,Change in distress breadth,full,110,2016-10,0.0084954,1.34,0.090129,firm
+xr_hy,12,firm_breadth_chg,Change in distress breadth,pre_holdout,15,2016-10,0.077541,4.4088,5.1982e-06,firm
+xr_hy,12,firm_breadth_chg,Change in distress breadth,holdout,95,2018-01,-0.0016669,1.261,0.10366,firm
+xr_hy,12,firm_dd_chg,Same-firm 3-month change in distance to default,full,112,2016-08,0.069998,1.3981,0.081045,firm
+xr_hy,12,firm_dd_chg,Same-firm 3-month change in distance to default,pre_holdout,17,2016-08,0.14023,2.9251,0.0017218,firm
+xr_hy,12,firm_dd_chg,Same-firm 3-month change in distance to default,holdout,95,2018-01,0.059799,1.2234,0.11059,firm
+xr_hy,12,firm_edf,Debt-weighted default probability,full,113,2016-07,-0.18074,1.2436,0.10683,firm
+xr_hy,12,firm_edf,Debt-weighted default probability,pre_holdout,18,2016-07,-0.24034,0.88475,0.18815,firm
+xr_hy,12,firm_edf,Debt-weighted default probability,holdout,95,2018-01,-0.17194,1.2088,0.11338,firm
+xr_hy,12,creditcast_firm,CreditCast firm gauge,full,112,2016-08,0.019115,1.7567,0.039486,firm
+xr_hy,12,creditcast_firm,CreditCast firm gauge,pre_holdout,17,2016-08,0.34822,2.5786,0.0049606,firm
+xr_hy,12,creditcast_firm,CreditCast firm gauge,holdout,95,2018-01,-0.028673,1.4309,0.076231,firm

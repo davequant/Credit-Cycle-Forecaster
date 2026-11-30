@@ -1,0 +1,36 @@
+# Early each month: download the latest FRED, Fed and Yahoo data, re-estimate the pre-registered
+# models and append the month's live calls to reports/ledger.csv on main. Rows are never edited,
+# so the ledger is an untouched forward track record. See src/ccast/ledger.py.
+name: Monthly forecast ledger
+
+on:
+  schedule:
+    - cron: "0 14 2,9 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-ledger
+  cancel-in-progress: false
+
+jobs:
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -e .
+      - name: Append this month's calls
+        run: python -m ccast ledger
+      - name: Commit
+        run: |
+          git config user.name davequant
+          git config user.email 258051882+davequant@users.noreply.github.com
+          git add reports/ledger.csv
+          git diff --cached --quiet || git commit -m "Ledger: $(date -u +%Y-%m) calls" && git push

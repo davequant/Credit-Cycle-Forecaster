@@ -1,0 +1,46 @@
+# CreditCast study configuration. Every number that shapes the results lives here.
+
+[paths]
+data = "data"          # downloaded caches (never committed)
+reports = "reports"    # study outputs read by the results page and the app
+
+[sec]
+# The SEC asks automated clients to identify themselves. Set SEC_USER_AGENT in your environment to
+# "<name> <email>" before downloading; this fallback is only a generic client name.
+user_agent_fallback = "CreditCast research client"
+requests_per_second = 8
+first_quarter = "2009Q2"          # XBRL filings become broad from mid-2009
+min_liabilities_usd = 500e6       # firms count once total liabilities pass $500m in any quarter
+filing_lag_days = 90              # a quarter-end balance sheet is usable 90 days later (10-K deadline)
+
+[fred]
+series = ["BAA10Y", "AAA10Y", "DGS10", "DTB3", "USREC", "NCBEILQ027S", "BCNSDODNS", "DRTSCILM", "VIXCLS"]
+
+[yahoo]
+hy_fund = "VWEHX"         # Vanguard High-Yield Corporate, daily NAV with distributions from 1980
+treasury_fund = "VFITX"   # Vanguard Intermediate-Term Treasury, from 1991
+long_treasury = "VUSTX"   # Vanguard Long-Term Treasury, from 1986 (pre-1991 Treasury leg)
+etfs = ["HYG", "JNK", "IEF", "SHY", "BIL"]
+equity_index = "^GSPC"
+
+[merton]
+horizon_years = 1.0
+vol_window_days = 252
+min_price_days = 200
+debt_vol_floor = 0.05         # Bharath-Shumway naive debt volatility: 5% + 25% of equity volatility
+debt_vol_slope = 0.25
+kmv_iterations = 30
+distress_dd = 2.0             # "distress breadth": share of firms with DD below this
+z1_release_lag_days = 75      # Fed Z.1 comes out about 10 weeks after the quarter
+
+[study]
+start = "1986-01"
+oos_start = "1996-01"         # first out-of-sample forecast; 10 years of training before it
+holdout_start = "2018-01"     # untouched until the final run; reported separately
+firm_oos_start = "2014-01"    # firm-level signals start 2009Q3, so their forecasts start later
+horizons = [1, 3, 12]         # months
+switch_cost_bp = 10           # cost per switch between the HY fund and Treasuries, one way
+duration_years = 4.0          # HY index spread duration for the carry-vs-widening rule
+bootstrap_reps = 2000
+block_months = 12
+seed = 7
