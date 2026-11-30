@@ -1,0 +1,11 @@
+month,target,horizon_m,model,forecast,baa,in_hy
+2026-10-31,hy_vs_tsy,3,creditcast,-0.0014517,1.53,0
+2026-10-31,hy_vs_tsy,3,sector_dd,-0.0015111,1.53,0
+2026-10-31,hy_vs_tsy,3,ebp,0.0015204,1.53,1
+2026-10-31,hy_vs_tsy,3,momentum,0.0040572,1.53,1
+2026-10-31,hy_vs_tsy,3,combination,0.0021184,1.53,1
+2026-10-31,spread,3,creditcast,0.10834,1.53,
+2026-10-31,spread,3,sector_dd,0.082724,1.53,
+2026-10-31,spread,3,ebp,0.049004,1.53,
+2026-10-31,spread,3,momentum,-0.0078999,1.53,
+2026-10-31,spread,3,combination,0.030628,1.53,

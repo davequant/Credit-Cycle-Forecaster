@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CreditCast Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<script>window.Plotly || document.write('<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.35.2/plotly.min.js"><\/script>')</script>
+<style>
+/* Layout: one research column. Today's reading, the verdicts, the cycle in pictures, the forecast race,
+   money after costs, the firm-level evidence, then the ledger and the caveats.
+   Palette: ink with amber (healthy credit) and rose (stress), the two colours of the CreditCast mark. */
+:root {
+  --bg: #f7f6f3; --panel: #ffffff; --fg: #151a2b; --muted: #5b6478; --line: #e2e0da;
+  --amber: #b87300; --rose: #cf3357; --navy: #2f4a7a; --soft: #f0ede6;
+  --good: #1f8a5b; --warn: #a8641a; --bad: #b4232f; --c4: #6d4fd8; --c5: #1f7fa8; --c6: #8a8fa3;
+  --rec: rgba(207, 51, 87, 0.08);
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1220; --panel: #111a2c; --fg: #e8eefc; --muted: #8fa3c8; --line: #22304a;
+  --amber: #fbbf24; --rose: #fb7185; --navy: #7f9bd1; --soft: #16213a;
+  --good: #4ade80; --warn: #f59e62; --bad: #f0707a; --c4: #a78bfa; --c5: #5fb3e0; --c6: #8f93ab;
+  --rec: rgba(251, 113, 133, 0.10); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b1220; --panel: #111a2c; --fg: #e8eefc; --muted: #8fa3c8; --line: #22304a;
+  --amber: #fbbf24; --rose: #fb7185; --navy: #7f9bd1; --soft: #16213a;
+  --good: #4ade80; --warn: #f59e62; --bad: #f0707a; --c4: #a78bfa; --c5: #5fb3e0; --c6: #8f93ab;
+  --rec: rgba(251, 113, 133, 0.10); color-scheme: dark }
+* { box-sizing: border-box }
+html, body { margin: 0 }
+[hidden] { display: none !important }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px }
+.wrap { max-width: 1160px; margin: 0 auto; display: grid; gap: 36px }
+h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.01em }
+h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 300; letter-spacing: -0.03em }
+h1 b { font-weight: 700; background: linear-gradient(90deg, var(--amber), var(--rose)); -webkit-background-clip: text; background-clip: text; color: transparent }
+h2 { font-size: 1.4rem; font-weight: 600 }
+h3 { font-size: 1rem; font-weight: 600 }
+p { margin: 0; max-width: 78ch }
+a { color: var(--navy) }
+.eyebrow { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted) }
+.lede { font-size: 1.06rem; max-width: 80ch }
+.muted { color: var(--muted) }
+.rule { width: 90px; height: 3px; border-radius: 2px; background: var(--amber) }
+header { display: grid; gap: 12px }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--mono); font-size: 0.8rem; color: var(--muted) }
+.facts b { color: var(--fg); font-weight: 500 }
+section { display: grid; gap: 14px; min-width: 0 }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; display: grid; gap: 12px; align-content: start }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px }
+table.compact { min-width: 0 }
+.two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px }
+.two.even { grid-template-columns: 1fr 1fr }
+@media (max-width: 860px) { .two, .two.even { grid-template-columns: 1fr } }
+.pill { justify-self: start; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor }
+.pill.good { color: var(--good) } .pill.warn { color: var(--warn) } .pill.bad { color: var(--bad) } .pill.info { color: var(--navy) }
+.gauge { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px }
+.stat { display: grid; gap: 2px }
+.stat b { font: 600 1.7rem var(--mono); font-variant-numeric: tabular-nums }
+.stat span { font-size: 0.82rem; color: var(--muted) }
+.call { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 14px; border-radius: 10px; background: var(--soft) }
+.call b.big { font: 600 1.15rem var(--mono) }
+.chart { width: 100%; height: 400px; min-width: 0 }
+.chart.tall { height: 470px } .chart.short { height: 300px }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.controls label { font-size: 0.82rem; color: var(--muted) }
+select, button.chip { font: 500 0.8rem var(--mono); color: var(--fg); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer }
+button.chip[aria-pressed="true"] { border-color: var(--amber); color: var(--amber) }
+select:focus-visible, button.chip:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel) }
+table { border-collapse: collapse; width: 100%; font-size: 0.86rem; min-width: 720px }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font: 500 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--soft); position: sticky; top: 0 }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap }
+th.n { text-align: right }
+tr.hl td { background: color-mix(in srgb, var(--amber) 10%, transparent) }
+tr:last-child td { border-bottom: 0 }
+.pos { color: var(--good) } .neg { color: var(--bad) }
+.note { font-size: 0.84rem; color: var(--muted) }
+.panel p, .panel .note { max-width: none }
+ul.caveats { margin: 0; padding-left: 20px; display: grid; gap: 6px; max-width: 90ch }
+footer { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">CreditCast · credit cycle and high-yield forecasting · results</div>
+  <h1>Credit<b>Cast</b></h1>
+  <div class="rule"></div>
+  <p class="lede">Distance to default for 1,200 US companies and for the corporate sector as a whole, built from free SEC filings, Fed data and stock prices, then tested out of sample as a guide to when high-yield bonds are worth owning.</p>
+  <div class="facts" id="facts"></div>
+</header>
+
+<section>
+  <div class="eyebrow">Today</div>
+  <div class="panel">
+    <div class="gauge" id="gauge"></div>
+    <div class="call" id="call"></div>
+    <p class="note" id="nowNote"></p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Verdicts</div>
+  <h2>What held up and what didn't</h2>
+  <div class="grid" id="verdicts"></div>
+</section>
+
+<section>
+  <div class="eyebrow">The cycle</div>
+  <h2>Forty years of credit, seen from the equity market</h2>
+  <div class="panel">
+    <div class="controls" role="group" aria-label="Series">
+      <button class="chip" data-s="baa" aria-pressed="true">Baa spread</button>
+      <button class="chip" data-s="sector_dd" aria-pressed="true">Sector distance to default</button>
+      <button class="chip" data-s="firm_dd_median" aria-pressed="true">Median firm distance to default</button>
+      <button class="chip" data-s="ebp" aria-pressed="false">Excess bond premium</button>
+      <button class="chip" data-s="gap" aria-pressed="false">Spread vs fundamentals gap</button>
+    </div>
+    <div id="cCycle" class="chart tall"></div>
+    <p class="note">Month-end Moody's Baa minus 10-year Treasury (FRED). Distance-to-default lines use the right axis, drawn upside down so "closer to default" points up. Sector DD treats all US non-financial companies as one Merton firm (Fed Z.1); firm DD is the median KMV distance to default across the panel. Recessions shaded.</p>
+  </div>
+  <div class="two even">
+    <div class="panel"><h3>Distress breadth: share of firms with DD under 2</h3><div id="cBreadth" class="chart short"></div>
+      <p class="note">The firm panel starts in 2010 once enough XBRL filings exist. Its level drifts up as smaller filers joined XBRL, which is why the forecasts also use the same-firm change.</p></div>
+    <div class="panel"><h3>Today's spread of firms by distance to default</h3><div id="cDist" class="chart short"></div>
+      <p class="note">KMV distance to default at the latest month-end, clipped to −5 and 20.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Forecast race</div>
+  <h2>Which signal forecasts spreads and high-yield returns?</h2>
+  <p>Each model is a regression on fixed, pre-registered signals, re-estimated every month on data available at the time. The benchmark is no change for the spread and the historical mean for returns. R²<sub>OS</sub> above zero means the model beat the benchmark; the Clark–West p-value says how surely.</p>
+  <div class="panel">
+    <div class="controls">
+      <label for="sTarget">Target</label><select id="sTarget"><option value="spread">Change in the Baa spread</option><option value="hy_vs_tsy">HY fund minus Treasury fund return</option></select>
+      <label for="sH">Horizon</label><select id="sH"><option value="3">3 months</option><option value="12" selected>12 months</option></select>
+      <label for="sPeriod">Period</label><select id="sPeriod"><option value="full">Full out-of-sample</option><option value="pre_holdout">Before 2018</option><option value="holdout">Holdout 2018+</option></select>
+    </div>
+    <div id="cRace" class="chart tall"></div>
+    <p class="note">Macro models forecast from 1996; firm-gauge models from 2016 (they need five years of the panel to fit). Bars with a ring passed Clark–West at 5%. About 17 models were tested on each target, so a single p near 0.05 is weak evidence on its own.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Money after costs</div>
+  <h2>Timing high yield: hold the fund or switch to Treasuries</h2>
+  <p>Each month-end a rule picks the Vanguard High-Yield fund (VWEHX) or the Vanguard Intermediate Treasury fund (VFITX). Trades happen at the next day's close and every switch costs <span id="costTxt"></span> bp.</p>
+  <div class="panel">
+    <div class="controls">
+      <label for="sSample">Sample</label><select id="sSample"></select>
+    </div>
+    <div class="tablewrap"><table id="tBt"></table></div>
+    <p class="note">Sharpe ratios are net of costs over T-bills. p vs buy-and-hold is a one-sided block-bootstrap test (12-month blocks) that the rule's Sharpe ratio beats buy-and-hold's. DSR is the deflated Sharpe ratio across all rules tried: the chance the Sharpe is above zero after allowing for the search.</p>
+  </div>
+  <div class="panel">
+    <div class="controls" id="eqPick"></div>
+    <div id="cEq" class="chart tall"></div>
+    <div id="cDd" class="chart short"></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Firm-level evidence</div>
+  <h2>Does a low distance to default find the firms in trouble?</h2>
+  <div class="two">
+    <div class="panel"><h3>Share of firms whose stock falls 50% or more within a year, by DD decile</h3><div id="cDec" class="chart"></div>
+      <p class="note">Pooled firm-months since 2010. Decile 1 has the lowest distance to default each month.</p></div>
+    <div class="panel"><h3>Area under the ROC curve, same target</h3><div class="tablewrap"><table id="tAuc" class="compact"></table></div>
+      <p class="note">0.5 is a coin flip. Distance to default sorts firms well, but stock volatility alone sorts them slightly better on this target, so most of its power here comes from volatility. Bankruptcy itself can't be tested on free data because Yahoo drops most bankrupt tickers.</p></div>
+  </div>
+  <div class="two even">
+    <div class="panel"><h3>How much of the SEC universe we price</h3><div id="cCov" class="chart short"></div>
+      <p class="note">Firms with over $500m of liabilities filing XBRL each quarter, and the share of their liabilities covered by firms Yahoo still prices. The gap is mostly firms that were acquired, merged or went bankrupt: the survivorship bias of free data.</p></div>
+    <div class="panel"><h3>Closest to default today</h3><div class="tablewrap" style="max-height:330px"><table id="tRisk" style="min-width:560px"></table></div></div>
+  </div>
+</section>
+
+<section id="ledgerSec" hidden>
+  <div class="eyebrow">Forward ledger</div>
+  <h2>Live calls, written down before the outcome</h2>
+  <div class="tablewrap"><table id="tLedger"></table></div>
+  <p class="note">A monthly GitHub workflow appends these rows and never edits old ones.</p>
+</section>
+
+<section>
+  <div class="eyebrow">How to read this</div>
+  <h2>Method and caveats</h2>
+  <ul class="caveats">
+    <li><b>Point in time.</b> Balance sheets are used 90 days after their quarter ends (the 10-K deadline). The Fed Z.1 quarter is used 75 days after it ends. The excess bond premium is lagged a month. Trades fill at the next day's close.</li>
+    <li><b>Distance to default.</b> Default point = current liabilities + half of long-term liabilities (KMV). Naive DD follows Bharath and Shumway (2008); KMV DD iterates asset values and volatility over a trailing year. Both use a one-year horizon.</li>
+    <li><b>Survivorship.</b> The firm panel only holds companies Yahoo still prices. Firms that failed mostly drop out, which flatters the gauge in bad times. The coverage chart shows the size of the gap.</li>
+    <li><b>Revisions.</b> SEC frames carry the latest filed value for each quarter, and Z.1 totals are the current vintage, so a few early numbers were later restated. Both are balance-sheet totals that rarely move much on revision.</li>
+    <li><b>Spreads.</b> Month-end daily spreads are used throughout, never monthly averages, which make spread changes look more predictable than they are.</li>
+    <li><b>Searching.</b> About 25 timing rules were tested. None beats buy-and-hold at the 5% level once that search is accounted for. The headline rule was fixed before the out-of-sample run.</li>
+  </ul>
+</section>
+
+<footer>Data: FRED (BAA10Y, AAA10Y, DGS10, DTB3, VIXCLS, USREC, DRTSCILM, Z.1 NCBEILQ027S and BCNSDODNS), Federal Reserve excess bond premium, SEC EDGAR XBRL frames and submissions, Yahoo Finance. Papers: Merton (1974), Crosbie and Bohn (2003), Vassalou and Xing (2004), Bharath and Shumway (2008), Gilchrist and Zakrajšek (2012), Campbell and Thompson (2008), Clark and West (2007), Bailey and López de Prado (2014). Research only, not investment advice.</footer>
+</div>
+
+<script id="data" type="application/json">__CCAST_DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = (v, d = 2) => v === null || v === undefined || Number.isNaN(v) ? "–" : Number(v).toFixed(d);
+const pct = (v, d = 1) => v === null || v === undefined ? "–" : (v * 100).toFixed(d) + "%";
+const sgn = (v, d = 2) => v === null || v === undefined ? "–" : (v > 0 ? "+" : "") + Number(v).toFixed(d);
+const L = D.labels, SL = D.strategy_labels;
+const nameOf = k => { if (SL[k]) return SL[k]; const [a, b] = k.split(":"); return (a === "sign" ? "Forecast sign: " : "Carry vs widening: ") + (L[b] || b); };
+const toDate = s => s + "-15";
+const bt = (smp, k) => D.backtests.find(r => r.sample === smp && r.strategy === k);
+const sc = (fam, t, h, m, p) => D.scores.find(r => r.family === fam && r.target === t && r.h === h && r.model === m && r.period === p);
+
+function base(extra = {}) {
+  const lay = Object.assign({
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    font: { family: "Inter, system-ui, sans-serif", color: css("--fg"), size: 12 },
+    margin: { l: 52, r: 56, t: 16, b: 44 }, hovermode: "x unified",
+    legend: { orientation: "h", y: -0.16, font: { size: 11 } },
+    xaxis: { gridcolor: css("--line"), zeroline: false, linecolor: css("--line") },
+    yaxis: { gridcolor: css("--line"), zeroline: false, linecolor: css("--line") },
+  }, extra);
+  // Lock every y axis so a drag zooms time only: a twin axis panned on its own would slide the DD lines
+  // against the spread and break the comparison. Double-click resets the zoom.
+  for (const k of Object.keys(lay)) if (k.startsWith("yaxis")) lay[k] = Object.assign({}, lay[k], { fixedrange: true });
+  return lay;
+}
+const CFG = { displayModeBar: false, responsive: true };
+function recShapes() {
+  const s = [], d = D.hist.dates, r = D.hist.recession; let on = null;
+  r.forEach((v, i) => { if (v === 1 && on === null) on = i; if (v !== 1 && on !== null) { s.push({ type: "rect", xref: "x", yref: "paper", x0: toDate(d[on]), x1: toDate(d[i]), y0: 0, y1: 1, fillcolor: css("--rec"), line: { width: 0 }, layer: "below" }); on = null; } });
+  return s;
+}
+
+/* ---------- header and today ---------- */
+const S = D.summary, N = D.now;
+document.getElementById("facts").innerHTML =
+  `<span>Data to <b>${N.date}</b></span><span>Firms in panel <b>${(S.firms_total || 0).toLocaleString()}</b></span>` +
+  `<span>Out of sample from <b>${D.cfg.oos_start}</b></span><span>Holdout <b>${D.cfg.holdout_start}+</b></span><span>Switch cost <b>${D.cfg.cost_bp} bp</b></span>`;
+document.getElementById("costTxt").textContent = D.cfg.cost_bp;
+const g = [
+  ["Baa spread", fmt(N.baa) + "%", `${sgn(N.d3_baa)} pp over 3 months · tighter than ${pct(1 - N.baa_pct, 0)} of months since 1986`],
+  ["Sector distance to default", fmt(N.sector_dd, 1), `higher than ${pct(N.sector_dd_pct, 0)} of months since 1986`],
+  ["Spread vs fundamentals gap", sgn(N.gap) + " pp", N.gap < 0 ? "spreads tighter than default risk implies" : "spreads wider than default risk implies"],
+  ["Median firm DD", fmt(N.firm_dd, 1), `distress breadth ${pct(N.breadth, 1)} of firms under DD 2`],
+];
+document.getElementById("gauge").innerHTML = g.map(([a, b, c]) => `<div class="stat"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join("");
+const lastLedger = (D.ledger || []).length ? D.ledger[D.ledger.length - 1].month : null;
+const live = (D.live || (D.ledger || []).filter(r => r.month === lastLedger)).filter(r => r.target === "hy_vs_tsy");
+const head = live.find(r => r.model === "creditcast");
+const call = document.getElementById("call");
+if (head) {
+  const inHy = head.forecast > 0;
+  const votes = live.map(r => `${L[r.model] ? (r.model === "combination" ? "Combination" : L[r.model]) : r.model}: ${r.forecast > 0 ? "HY" : "Treasuries"}`).join(" · ");
+  call.innerHTML = `<span class="pill ${inHy ? "good" : "warn"}">${inHy ? "hold high yield" : "prefer Treasuries"}</span><b class="big">CreditCast call for the next 3 months</b><span class="muted">forecast HY minus Treasuries ${sgn(head.forecast * 100, 2)}% (as of ${head.month})</span><span class="note">${votes}</span>`;
+} else call.hidden = true;
+document.getElementById("nowNote").textContent = "High sector distance to default has historically gone with tight spreads that later widened: when the equity market says default is far away, credit tends to be priced for perfection. None of the calls above beat buy-and-hold with statistical confidence; treat them as a reading of the cycle, not a trading signal.";
+
+/* ---------- verdicts ---------- */
+const bh = bt("1996+", "buy_hold"), cc = bt("1996+", "sign:creditcast"), mo = bt("1996+", "momentum_rule"), eb = bt("1996+", "sign:ebp");
+const fs = sc("firm", "spread", 12, "creditcast_firm", "full"), fr = sc("firm", "hy_vs_tsy", 12, "creditcast_firm", "full");
+const ms = sc("macro", "spread", 3, "creditcast", "full"), sd12 = sc("macro", "spread", 12, "sector_dd", "full"), sdh = sc("macro", "spread", 12, "sector_dd", "holdout");
+const fBh = bt("firm era 2014+", "buy_hold"), fCc = bt("firm era 2014+", "sign:creditcast_firm");
+const dec = D.deciles || [], aucK = (D.auc || []).find(r => r.sample === "all" && r.score.startsWith("KMV")), aucV = (D.auc || []).find(r => r.sample === "all" && r.score.startsWith("Stock vol"));
+const V = [
+  ["good", "Cuts the crashes", `The pre-registered CreditCast rule halved the worst drawdown since 1996, ${pct(cc.max_dd, 0)} against ${pct(bh.max_dd, 0)} for buy-and-hold, and lifted the Sharpe ratio from ${fmt(bh.sharpe)} to ${fmt(cc.sharpe)} after costs. That gain is not statistically significant (bootstrap p = ${fmt(cc.p_vs_buy_hold)}).`],
+  ["bad", "Doesn't beat the public benchmark", `The simple spread-momentum carry rule from the best public study did better: Sharpe ${fmt(mo.sharpe)}, worst month ${pct(mo.worst_month, 1)}. The Fed's excess bond premium also edged CreditCast (${fmt(eb.sharpe)}). Since 2018 no rule beat buy-and-hold.`],
+  ["good", "Firm gauge forecasts 12-month spreads", `The firm-level gauge (median DD, same-firm DD change, gap) explains ${pct(fs.r2_os, 0)} more of the next 12 months' Baa spread change than a random walk since 2016 (Clark–West p = ${fmt(fs.cw_p, 3)}), and ${pct(fr.r2_os, 0)} more of HY-minus-Treasury returns (p = ${fmt(fr.cw_p, 3)}). Only ten years of data, so promising, not proven.`],
+  ["warn", "Better forecasts, no better trading yet", `Turning the firm gauge into a switching rule did not pay since 2016: Sharpe ${fmt(fCc.sharpe)} against ${fmt(fBh.sharpe)} for buy-and-hold. The forecasts mostly get the size of moves right in calm years, not the timing of the few big ones.`],
+  ["bad", "Short-horizon spread forecasts fail", `At 3 months no macro model beats a random walk for the Baa spread (CreditCast R²OS ${pct(ms.r2_os, 1)}), matching the strongest public study. Sector DD helps at 12 months (${pct(sd12.r2_os, 1)}, holdout ${pct(sdh.r2_os, 0)}).`],
+  ["info", "DD ranks firms, mostly through volatility", dec.length ? `Firms in the lowest DD decile saw their stock fall 50%+ within a year ${pct(dec[0].collapse_rate, 0)} of the time, against ${pct(dec[dec.length - 1].collapse_rate, 1)} in the top decile (AUC ${fmt(aucK.auc)}). Stock volatility alone scores ${fmt(aucV.auc)}.` : ""],
+];
+document.getElementById("verdicts").innerHTML = V.map(([c, h, t]) => `<div class="panel"><span class="pill ${c}">${{ good: "held up", bad: "failed", warn: "mixed", info: "finding" }[c]}</span><h3>${h}</h3><p class="note" style="color:var(--fg)">${t}</p></div>`).join("");
+
+/* ---------- cycle chart ---------- */
+const on = { baa: true, sector_dd: true, firm_dd_median: true, ebp: false, gap: false };
+const SER = {
+  baa: { name: "Baa spread (%)", color: "--amber", axis: "y", width: 2.2 },
+  ebp: { name: "Excess bond premium (pp)", color: "--c5", axis: "y", width: 1.4 },
+  gap: { name: "Spread vs fundamentals gap (pp)", color: "--c4", axis: "y", width: 1.4 },
+  sector_dd: { name: "Sector DD (right, reversed)", color: "--rose", axis: "y2", width: 1.8, dash: "dot" },
+  firm_dd_median: { name: "Median firm DD (right, reversed)", color: "--navy", axis: "y2", width: 2 },
+};
+function drawCycle() {
+  const x = D.hist.dates.map(toDate);
+  const tr = Object.keys(SER).filter(k => on[k] && D.hist[k]).map(k => ({ x, y: D.hist[k], name: SER[k].name, yaxis: SER[k].axis, type: "scatter", mode: "lines", connectgaps: false, line: { color: css(SER[k].color), width: SER[k].width, dash: SER[k].dash || "solid" } }));
+  Plotly.react("cCycle", tr, base({ shapes: recShapes(), yaxis: { title: "percent", gridcolor: css("--line"), zeroline: false }, yaxis2: { overlaying: "y", side: "right", autorange: "reversed", title: "distance to default", showgrid: false, tickformat: ".0f", dtick: 5 } }), CFG);
+}
+document.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => { on[b.dataset.s] = !on[b.dataset.s]; b.setAttribute("aria-pressed", on[b.dataset.s]); drawCycle(); }));
+
+function drawSmall() {
+  const x = D.hist.dates.map(toDate);
+  if (D.hist.firm_breadth) {
+    const i0 = D.hist.firm_breadth.findIndex(v => v !== null);
+    Plotly.react("cBreadth", [{ x: x.slice(i0), y: D.hist.firm_breadth.slice(i0), type: "scatter", mode: "lines", fill: "tozeroy", line: { color: css("--rose"), width: 1.6 }, name: "breadth" }],
+      base({ showlegend: false, yaxis: { tickformat: ".0%", gridcolor: css("--line") }, margin: { l: 48, r: 12, t: 8, b: 32 } }), CFG);
+  }
+  if (D.dd_dist) {
+    const edges = Array.from({ length: 50 }, (_, i) => -5 + 0.25 + i * 0.5);
+    Plotly.react("cDist", [{ x: edges, y: D.dd_dist, type: "bar", marker: { color: edges.map(e => e < D.cfg.distress_dd ? css("--rose") : css("--amber")) }, hovertemplate: "DD %{x:.1f}: %{y} firms<extra></extra>" }],
+      base({ showlegend: false, hovermode: "closest", bargap: 0.05, xaxis: { title: "distance to default", gridcolor: css("--line") }, margin: { l: 44, r: 12, t: 8, b: 40 } }), CFG);
+  }
+}
+
+/* ---------- forecast race ---------- */
+function drawRace() {
+  const t = document.getElementById("sTarget").value, h = +document.getElementById("sH").value, p = document.getElementById("sPeriod").value;
+  const rows = D.scores.filter(r => r.target === t && r.h === h && r.period === p).sort((a, b) => a.r2_os - b.r2_os);
+  const y = rows.map(r => (r.family === "firm" ? "◆ " : "") + (r.model === "combination" ? "Combination of 9 signals" : (L[r.model] || r.model)));
+  const v = rows.map(r => Math.max(-0.6, r.r2_os));
+  Plotly.react("cRace", [{
+    type: "bar", orientation: "h", x: v, y, marker: { color: rows.map(r => r.r2_os > 0 ? css("--amber") : css("--c6")), line: { color: rows.map(r => r.cw_p < 0.05 ? css("--fg") : "rgba(0,0,0,0)"), width: 1.5 } },
+    customdata: rows.map(r => [r.r2_os, r.cw_p, r.n, r.start]), hovertemplate: "%{y}<br>R²OS %{customdata[0]:.1%} · CW p %{customdata[1]:.3f}<br>%{customdata[2]} forecasts from %{customdata[3]}<extra></extra>"
+  }], base({ hovermode: "closest", showlegend: false, margin: { l: 300, r: 20, t: 10, b: 40 }, xaxis: { tickformat: ".0%", title: "out-of-sample R² vs benchmark (clipped at −60%)", gridcolor: css("--line"), zeroline: true, zerolinecolor: css("--muted") }, yaxis: { automargin: true } }), CFG);
+}
+["sTarget", "sH", "sPeriod"].forEach(id => document.getElementById(id).addEventListener("change", drawRace));
+
+/* ---------- backtests ---------- */
+const samples = [...new Set(D.backtests.map(r => r.sample))];
+const sSel = document.getElementById("sSample");
+sSel.innerHTML = samples.map(s => `<option value="${s}">${s === "firm era 2014+" ? "Firm-gauge era (2016+)" : s === "1996+" ? "Full out-of-sample (1996+)" : "Holdout (2018+)"}</option>`).join("");
+const HEAD = ["buy_hold", "sign:creditcast", "sign:creditcast_firm", "momentum_rule"];
+function drawTable() {
+  const smp = sSel.value;
+  const rows = D.backtests.filter(r => r.sample === smp).sort((a, b) => b.sharpe - a.sharpe);
+  const c = (v, good) => `<td class="n ${good === undefined ? "" : good ? "pos" : "neg"}">${v}</td>`;
+  const b0 = rows.find(r => r.strategy === "buy_hold");
+  document.getElementById("tBt").innerHTML = `<thead><tr><th>Rule</th><th class="n">Sharpe</th><th class="n">CAGR</th><th class="n">Vol</th><th class="n">Max drawdown</th><th class="n">Worst month</th><th class="n">Time in HY</th><th class="n">Switches / yr</th><th class="n">p vs buy-hold</th><th class="n">DSR</th></tr></thead><tbody>` +
+    rows.map(r => `<tr class="${HEAD.includes(r.strategy) ? "hl" : ""}"><td>${nameOf(r.strategy)}</td>${c(fmt(r.sharpe), r.sharpe >= b0.sharpe)}${c(pct(r.cagr))}${c(pct(r.vol))}${c(pct(r.max_dd, 0), r.max_dd >= b0.max_dd)}${c(pct(r.worst_month))}${c(pct(r.time_in_hy, 0))}${c(fmt(r.switches_per_year, 1))}${c(r.p_vs_buy_hold === null ? "–" : fmt(r.p_vs_buy_hold))}${c(r.dsr === null ? "–" : fmt(r.dsr))}</tr>`).join("") + "</tbody>";
+}
+sSel.addEventListener("change", () => { drawTable(); drawEq(); });
+const eqOn = { buy_hold: true, "sign:creditcast": true, momentum_rule: true, trend: false, "sign:ebp": false, "sign:creditcast_firm": true, treasuries: false };
+const EQC = { buy_hold: "--c6", "sign:creditcast": "--amber", momentum_rule: "--c5", trend: "--c4", "sign:ebp": "--navy", "sign:creditcast_firm": "--rose", treasuries: "--muted" };
+document.getElementById("eqPick").innerHTML = Object.keys(eqOn).map(k => `<button class="chip" data-eq="${k}" aria-pressed="${eqOn[k]}">${nameOf(k)}</button>`).join("");
+document.querySelectorAll("[data-eq]").forEach(b => b.addEventListener("click", () => { eqOn[b.dataset.eq] = !eqOn[b.dataset.eq]; b.setAttribute("aria-pressed", eqOn[b.dataset.eq]); drawEq(); }));
+function drawEq() {
+  const smp = sSel.value;
+  const src = smp === "firm era 2014+" && D.returns_firm ? D.returns_firm : D.returns;
+  const start = smp === "holdout 2018+" ? D.cfg.holdout_start : null;
+  const keys = Object.keys(eqOn).filter(k => eqOn[k] && src[k]);
+  let first = 0;
+  if (start) first = src.dates.findIndex(d => d >= start);
+  if (smp === "firm era 2014+") { const fk = src["sign:creditcast_firm"]; if (fk) first = fk.findIndex(v => v !== null); }
+  const tr = [], dd = [];
+  keys.forEach(k => {
+    let eq = 1, pk = 1; const xs = [], ys = [], ds = [];
+    src[k].forEach((r, i) => { if (i < first || r === null) return; eq *= 1 + r; pk = Math.max(pk, eq); xs.push(toDate(src.dates[i])); ys.push(eq); ds.push(eq / pk - 1); });
+    tr.push({ x: xs, y: ys, name: nameOf(k), type: "scatter", mode: "lines", line: { color: css(EQC[k]), width: k === "sign:creditcast" ? 2.6 : 1.6 } });
+    dd.push({ x: xs, y: ds, name: nameOf(k), type: "scatter", mode: "lines", showlegend: false, line: { color: css(EQC[k]), width: 1.2 } });
+  });
+  Plotly.react("cEq", tr, base({ yaxis: { type: "log", title: "growth of $1, net of costs", gridcolor: css("--line") } }), CFG);
+  Plotly.react("cDd", dd, base({ yaxis: { tickformat: ".0%", title: "drawdown", gridcolor: css("--line") }, margin: { l: 52, r: 56, t: 8, b: 32 } }), CFG);
+}
+
+/* ---------- firm evidence ---------- */
+function drawFirm() {
+  if (!D.deciles) return;
+  Plotly.react("cDec", [{ type: "bar", x: D.deciles.map(r => "D" + r.decile), y: D.deciles.map(r => r.collapse_rate), marker: { color: D.deciles.map((r, i) => i < 2 ? css("--rose") : css("--amber")) }, customdata: D.deciles.map(r => r.dd_median), hovertemplate: "%{x}: %{y:.1%} collapsed · median DD %{customdata:.1f}<extra></extra>" }],
+    base({ hovermode: "closest", showlegend: false, yaxis: { tickformat: ".0%", gridcolor: css("--line") }, xaxis: { title: "distance-to-default decile (1 = lowest)" } }), CFG);
+  const a = D.auc.filter(r => r.sample === "all"), b = D.auc.filter(r => r.sample !== "all");
+  document.getElementById("tAuc").innerHTML = `<thead><tr><th>Score</th><th class="n">AUC, all</th><th class="n">AUC, before 2018</th></tr></thead><tbody>` +
+    a.map(r => `<tr class="${r.score.startsWith("KMV") ? "hl" : ""}"><td>${r.score}</td><td class="n">${fmt(r.auc, 3)}</td><td class="n">${fmt((b.find(x => x.score === r.score) || {}).auc, 3)}</td></tr>`).join("") +
+    `</tbody>`;
+  const cv = D.coverage, x = cv.dates.map(toDate);
+  Plotly.react("cCov", [
+    { x, y: cv.sec, name: "SEC firms over $500m liabilities", type: "scatter", mode: "lines", line: { color: css("--c6") } },
+    { x, y: cv.priced, name: "priced in the panel", type: "scatter", mode: "lines", line: { color: css("--amber") } },
+    { x, y: cv.share, name: "share of liabilities (right)", yaxis: "y2", type: "scatter", mode: "lines", line: { color: css("--rose"), dash: "dot" } }],
+    base({ yaxis: { gridcolor: css("--line") }, yaxis2: { overlaying: "y", side: "right", tickformat: ".0%", range: [0, 1], dtick: 0.2, showgrid: false }, margin: { l: 44, r: 48, t: 8, b: 32 } }), CFG);
+  document.getElementById("tRisk").innerHTML = `<thead><tr><th>Ticker</th><th class="n">KMV DD</th><th class="n">Naive DD</th><th class="n">Debt / assets</th><th class="n">Stock vol</th><th class="n">Equity $bn</th><th class="n">Default point $bn</th></tr></thead><tbody>` +
+    D.riskiest.map(r => `<tr><td>${r.ticker}</td><td class="n">${fmt(r.dd_kmv)}</td><td class="n">${fmt(r.dd_naive)}</td><td class="n">${pct(r.lev, 0)}</td><td class="n">${pct(r.sigma_e, 0)}</td><td class="n">${fmt(r.E, 3)}</td><td class="n">${fmt(r.F, 2)}</td></tr>`).join("") + "</tbody>";
+}
+function drawLedger() {
+  if (!D.ledger || !D.ledger.length) return;
+  document.getElementById("ledgerSec").hidden = false;
+  document.getElementById("tLedger").innerHTML = `<thead><tr><th>Month</th><th>Target</th><th>Model</th><th class="n">Forecast</th><th class="n">Baa</th><th>Position</th></tr></thead><tbody>` +
+    D.ledger.map(r => `<tr><td>${r.month}</td><td>${r.target === "spread" ? "Baa change, 3m (pp)" : "HY minus Treasuries, 3m"}</td><td>${r.model === "combination" ? "Combination" : (L[r.model] || r.model)}</td><td class="n">${r.target === "spread" ? sgn(r.forecast) : sgn(r.forecast * 100) + "%"}</td><td class="n">${fmt(r.baa)}</td><td>${r.in_hy === null ? "" : r.in_hy ? "HY" : "Treasuries"}</td></tr>`).join("") + "</tbody>";
+}
+function drawAll() { drawCycle(); drawSmall(); drawRace(); drawTable(); drawEq(); drawFirm(); drawLedger(); }
+// Draw once the web fonts are in, so Plotly sizes legend entries with Inter rather than the fallback font.
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(drawAll, drawAll);
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", drawAll);
+new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
+</body>
+</html>

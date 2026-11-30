@@ -1,0 +1,11 @@
+score,auc,events,firm_months,sample
+KMV distance to default,0.7342,17173,226631,all
+Naive distance to default,0.7369,17173,226631,all
+Stock volatility alone,0.7643,17173,226631,all
+Leverage alone (debt / assets),0.6017,17173,226631,all
+Past-year return alone (lower = riskier),0.6095,17173,226631,all
+KMV distance to default,0.7476,2678,78221,pre-2018
+Naive distance to default,0.757,2678,78221,pre-2018
+Stock volatility alone,0.787,2678,78221,pre-2018
+Leverage alone (debt / assets),0.5749,2678,78221,pre-2018
+Past-year return alone (lower = riskier),0.6223,2678,78221,pre-2018
